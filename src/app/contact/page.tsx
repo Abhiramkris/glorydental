@@ -285,14 +285,24 @@ export default function ContactPage() {
               Saas Plaza, near Rammus Supermarket, Pullanivila, Karyavattom, Thiruvananthapuram.
             </p>
           </div>
-          <a
-            href="https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#573011] hover:underline"
-          >
-            Open in Google Maps →
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://share.google/1BicT6NzrYhEIBEvH"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-[#573011] hover:underline"
+            >
+              Google Reviews →
+            </a>
+            <a
+              href="https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-[#573011] hover:underline"
+            >
+              Open in Google Maps →
+            </a>
+          </div>
         </div>
         <div className="w-full h-72 sm:h-96 bg-[#F5EDE6] relative flex items-center justify-center">
           <iframe

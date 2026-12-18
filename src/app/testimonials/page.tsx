@@ -4,7 +4,12 @@ import React, { useState } from 'react';
 import { Star, Play, ShieldCheck, Quote, Calendar, ArrowRight } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import VideoModal from '@/components/VideoModal';
-import { videoTestimonials, textTestimonials, VideoTestimonial } from '@/data/testimonials';
+import { 
+  videoTestimonials, 
+  textTestimonials, 
+  GOOGLE_REVIEWS_URL, 
+  VideoTestimonial 
+} from '@/data/testimonials';
 import { useBooking } from '@/components/AppShell';
 
 export default function TestimonialsPage() {
@@ -15,12 +20,23 @@ export default function TestimonialsPage() {
     <div className="py-12 sm:py-16 space-y-16 max-w-site mx-auto px-4 sm:px-6 lg:px-8">
       
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
+      <div className="text-center max-w-3xl mx-auto space-y-5">
         <SectionHeading
-          badge="Patient Experiences"
           title="Voices of Our Patients"
-          subtitle="Real stories from real patients — authentic, verified, and published with informed consent."
+          subtitle="Real stories and Google Reviews from patients across Thiruvananthapuram."
         />
+        <div className="flex justify-center">
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white border border-[#EAE2DB] shadow-subtle hover:shadow-card hover:border-[#573011] transition-all text-xs sm:text-sm font-bold text-[#573011]"
+          >
+            <span className="w-6 h-6 rounded-full bg-[#F5EDE6] flex items-center justify-center font-extrabold">G</span>
+            <span>4.8 / 5.0 on Google • View & Leave a Review</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
 
       {/* Video Testimonials Section */}

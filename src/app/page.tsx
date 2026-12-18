@@ -39,7 +39,12 @@ import { servicesData } from '@/data/services';
 import { doctorsData } from '@/data/doctors';
 import { beforeAfterCases } from '@/data/beforeAfterCases';
 import { treatmentPackages } from '@/data/pricing';
-import { videoTestimonials, textTestimonials, VideoTestimonial } from '@/data/testimonials';
+import { 
+  videoTestimonials, 
+  textTestimonials, 
+  GOOGLE_REVIEWS_URL, 
+  VideoTestimonial 
+} from '@/data/testimonials';
 import { caseStudiesData } from '@/data/caseStudies';
 import { faqsData } from '@/data/faqs';
 import { interiorAndTeamPhotos, posterPhotos } from '@/data/gallery';
@@ -571,71 +576,112 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          PATIENT TESTIMONIALS (Video Stories & Reviews)
+          PATIENT REVIEWS & TESTIMONIAL CARDS + GOOGLE REVIEWS
           ========================================================================= */}
-      <section className="space-y-8">
-        <SectionHeading
-          badge="Patient Stories"
-          title="Stories From Our Patients"
-          subtitle="Real, verified patient experiences from individuals and parents who transformed their smiles and oral health with us."
-        />
+      <Reveal>
+        <section className="space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <SectionHeading
+                title="Trusted by Patients Across Thiruvananthapuram"
+                subtitle="Read real patient feedback on our specialist care, clinic hygiene, and comfortable treatment experience."
+                centered={false}
+              />
+            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
-          {videoTestimonials.slice(0, 3).map((video) => (
-            <div
-              key={video.id}
-              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between group hover:shadow-card transition-shadow"
+            {/* Google Reviews Card CTA */}
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-white border border-[#EAE2DB] shadow-subtle hover:shadow-card hover:border-[#573011] transition-all group"
             >
-              <div
-                onClick={() => setActiveVideo(video)}
-                className="aspect-video relative overflow-hidden bg-[#573011] cursor-pointer"
-              >
-                <img
-                  src={video.thumbnailUrl}
-                  alt={video.patientName}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
-                />
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-white/90 text-[#573011] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <Play className="w-5 h-5 fill-[#573011] translate-x-0.5" />
-                  </div>
-                </div>
-                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-semibold">
-                  {video.duration}
-                </div>
+              <div className="w-9 h-9 rounded-xl bg-[#FAF5F0] border border-[#EAE2DB] flex items-center justify-center font-heading font-extrabold text-base text-[#573011]">
+                G
               </div>
-
-              <div className="p-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-[#573011]">
-                    {video.treatment}
-                  </span>
+              <div className="text-left">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-heading font-extrabold text-sm text-[#573011]">4.8 / 5.0</span>
                   <div className="flex text-amber-500">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                 </div>
+                <span className="text-[11px] font-semibold text-[#747B76] group-hover:text-[#573011] transition-colors flex items-center gap-1">
+                  <span>View Google Reviews &amp; Rate Us</span>
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </a>
+          </div>
 
-                <p className="text-xs text-[#343A36] italic line-clamp-3 leading-relaxed">
-                  "{video.quoteSnippet}"
-                </p>
+          {/* Written Testimonial Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {textTestimonials.map((review) => (
+              <div
+                key={review.id}
+                className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle hover:shadow-card hover:border-[#573011]/40 transition-all p-6 flex flex-col justify-between space-y-5"
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex text-amber-500">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full">
+                      <ShieldCheck className="w-3 h-3" />
+                      {review.source || 'Google Review'}
+                    </span>
+                  </div>
 
-                <div className="pt-2 border-t border-[#EAE2DB] flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#573011]">{video.patientName}</span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveVideo(video)}
-                    className="text-[#573011] font-semibold hover:underline"
-                  >
-                    Watch Story →
-                  </button>
+                  <p className="text-xs sm:text-sm text-[#343A36] leading-relaxed">
+                    &ldquo;{review.review}&rdquo;
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#EAE2DB] flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#573011] text-white font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                    {review.patientName
+                      .split(' ')
+                      .map((n) => n[0])
+                      .slice(0, 2)
+                      .join('')}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-heading font-bold text-xs sm:text-sm text-[#573011] block truncate">
+                      {review.patientName}
+                    </span>
+                    <span className="text-[11px] text-[#747B76] block truncate">
+                      {review.treatment} • {review.location}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#573011] hover:opacity-90 text-white text-xs sm:text-sm font-semibold shadow-subtle transition-all"
+            >
+              <span>Leave a Google Review</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="/testimonials"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#573011] text-[#573011] hover:bg-[#F5EDE6] text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <span>All Patient Stories &amp; Videos</span>
+              <ChevronRight className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+      </Reveal>
 
       {/* =========================================================================
           CHARGES & PACKAGES PREVIEW

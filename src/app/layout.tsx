@@ -79,6 +79,12 @@ export const metadata: Metadata = {
       'Specialist-led, ethical, and comfortable dental care in Karyavattom, Thiruvananthapuram.',
     images: ['/images/hero-clinic-real.jpg'],
   },
+  other: {
+    'geo.region': 'IN-KL',
+    'geo.placename': 'Karyavattom, Thiruvananthapuram, Kerala',
+    'geo.position': '8.5670;76.8855',
+    ICBM: '8.5670, 76.8855',
+  },
 };
 
 export default function RootLayout({
@@ -111,9 +117,25 @@ export default function RootLayout({
         telephone: '+919876543210',
         email: 'care@glorydental.com',
         hasMap: 'https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw',
+        sameAs: [
+          'https://share.google/1BicT6NzrYhEIBEvH',
+          'https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw',
+        ],
+        amenityFeature: [
+          {
+            '@type': 'LocationFeatureSpecification',
+            name: 'Wheelchair Accessible Entrance & Seating',
+            value: true,
+          },
+          {
+            '@type': 'LocationFeatureSpecification',
+            name: 'Dedicated Clinic Parking',
+            value: true,
+          },
+        ],
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Saas Plaza, near Rammus Supermarket, Pullanivila, Karyavattom',
+          streetAddress: "SAAS Plaza, Near Rammu's Supermarket, Pullanivila, Karyavattom P.O.",
           addressLocality: 'Thiruvananthapuram',
           addressRegion: 'Kerala',
           postalCode: '695581',
