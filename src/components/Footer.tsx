@@ -17,7 +17,7 @@ import { servicesData } from '@/data/services';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#06452F] text-white pt-16 pb-12 border-t border-[#075638]">
+    <footer className="bg-[#573011] text-white pt-16 pb-12 border-t border-[#573011]">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main 4-column footer layout */}
@@ -41,22 +41,28 @@ export default function Footer() {
 
             {/* Certifications Badge Row */}
             <div className="pt-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#E7F0E9]/60 block mb-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#F5EDE6]/60 block mb-3">
                 Recognised & Certified Standards
               </span>
               <div className="flex flex-wrap gap-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium text-white border border-white/10">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  ISO 9001:2015 Quality
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium text-white border border-white/10">
-                  <Award className="w-3.5 h-3.5 text-emerald-400" />
-                  DCI & IDA Accredited
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium text-white border border-white/10">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                  Invisalign Certified
-                </span>
+                {[
+                  { name: 'ISO 9001:2015', img: '/images/certs/iso-9001.svg' },
+                  { name: 'DCI', img: '/images/certs/dci.png' },
+                  { name: 'IDA', img: '/images/certs/ida.png' },
+                  { name: 'Invisalign Certified', img: '/images/certs/invisalign.svg' },
+                ].map((cert) => (
+                  <span
+                    key={cert.name}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white text-xs font-semibold text-[#573011] shadow-sm border border-white/20"
+                  >
+                    <img
+                      src={cert.img}
+                      alt={cert.name}
+                      className="w-5 h-5 object-contain shrink-0"
+                    />
+                    <span>{cert.name}</span>
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -101,7 +107,7 @@ export default function Footer() {
               <li>
                 <a 
                   href="/services" 
-                  className="text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 pt-1"
+                  className="text-amber-300 hover:text-amber-200 font-medium inline-flex items-center gap-1 pt-1"
                 >
                   View All 10 Disciplines <ArrowRight className="w-3.5 h-3.5" />
                 </a>
@@ -116,35 +122,35 @@ export default function Footer() {
             </h4>
             <div className="space-y-3 text-sm text-white/80">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-1" />
                 <address className="not-italic text-xs leading-relaxed">
-                  #42, 100 Feet Road, 4th Block,<br />
-                  Koramangala, Bangalore,<br />
-                  Karnataka 560034, India
+                  Saas Plaza, near Rammus Supermarket,<br />
+                  Pullanivila, Karyavattom,<br />
+                  Thiruvananthapuram, Kerala 695581
                 </address>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
+                <Phone className="w-4 h-4 text-amber-300 shrink-0" />
                 <a href="tel:+919876543210" className="text-xs hover:text-white">
                   +91 98765 43210
                 </a>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
+                <Mail className="w-4 h-4 text-amber-300 shrink-0" />
                 <a href="mailto:care@glorydental.com" className="text-xs hover:text-white">
                   care@glorydental.com
                 </a>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
+                <MessageSquare className="w-4 h-4 text-amber-300 shrink-0" />
                 <a 
                   href="https://wa.me/919876543210" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-xs text-emerald-400 hover:underline font-medium"
+                  className="text-xs text-amber-300 hover:underline font-medium"
                 >
                   Chat with Concierge (WhatsApp)
                 </a>
@@ -152,7 +158,7 @@ export default function Footer() {
 
               <div className="pt-2 border-t border-white/10">
                 <div className="flex items-start gap-2.5 text-xs text-white/70">
-                  <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-white block">By Appointment Only:</span>
                     <span>Mon – Sat: 9:00 AM – 8:00 PM</span><br />
@@ -172,8 +178,8 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-6">
             <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="/terms-conditions" className="hover:text-white transition-colors">Terms of Care</a>
-            <a href="/smile-assessment" className="hover:text-white transition-colors text-emerald-400">Smile Assessment</a>
-            <a href="/contact" className="hover:text-white transition-colors">Directions</a>
+            <a href="/smile-assessment" className="hover:text-white transition-colors text-amber-300">Smile Assessment</a>
+            <a href="https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Directions</a>
           </div>
         </div>
 

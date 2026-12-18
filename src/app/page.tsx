@@ -29,6 +29,10 @@ import SectionHeading from '@/components/SectionHeading';
 import GuideDownloadModal from '@/components/GuideDownloadModal';
 import VideoModal from '@/components/VideoModal';
 import HeroMarquee from '@/components/HeroMarquee';
+import HomeLeadModal from '@/components/HomeLeadModal';
+import Reveal from '@/components/Reveal';
+import MasonryGallery from '@/components/MasonryGallery';
+import ClinicVideoPlayer from '@/components/ClinicVideoPlayer';
 import { useBooking } from '@/components/AppShell';
 
 import { servicesData } from '@/data/services';
@@ -38,6 +42,7 @@ import { treatmentPackages } from '@/data/pricing';
 import { videoTestimonials, textTestimonials, VideoTestimonial } from '@/data/testimonials';
 import { caseStudiesData } from '@/data/caseStudies';
 import { faqsData } from '@/data/faqs';
+import { interiorAndTeamPhotos, posterPhotos } from '@/data/gallery';
 
 export default function HomePage() {
   const { openBooking } = useBooking();
@@ -88,14 +93,14 @@ export default function HomePage() {
           SECTION 01: FULL-SCREEN WIDTH HERO (Edge-to-Edge 100vw, Height 605px)
           with Live Accreditation Marquee at Bottom
           ========================================================================= */}
-      <section className="relative w-full h-[605px] min-h-[605px] flex flex-col justify-between bg-[#F0F5F1] overflow-hidden">
+      <section className="relative w-full h-[605px] min-h-[605px] flex flex-col justify-between bg-[#FAF5F0] overflow-hidden">
         
         {/* Full Screen High-Res Clinic Operatory Background */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/hero-clinic-fullscreen.jpg"
-            alt="Glory Speciality Dental Care modern clinical operatory with green dental chair"
-            className="w-full h-full object-cover object-center"
+            src="/images/hero-clinic-real.jpg"
+            alt="Glory Speciality Dental Care clinical operatory suite"
+            className="w-full h-full object-cover object-center scale-x-[-1]"
           />
           {/* Elegant light gradient overlay to keep typography razor-sharp while showcasing the clinic */}
           <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 sm:via-white/75 to-white/20 sm:to-transparent lg:via-white/65" />
@@ -105,25 +110,29 @@ export default function HomePage() {
         {/* Content Container aligned with site grid */}
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8 sm:pt-10 pb-4 flex flex-col justify-center flex-1">
           <div className="max-w-2xl space-y-3.5 sm:space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#075638]/10 border border-[#075638]/20 text-[#075638] text-xs font-bold tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#075638] animate-pulse" />
-              <span>Specialist-Led Dental Healthcare • Bangalore</span>
-            </div>
-
-            <h1 className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-[#06452F] tracking-tight leading-[1.1]">
+            <h1
+              className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-[#573011] tracking-tight leading-[1.1] animate-text-in"
+              style={{ animationDelay: '60ms' }}
+            >
               Dental Care <br />
-              <span className="text-[#06452F]">for Every Smile</span>
+              <span className="text-[#573011]">for Every Smile</span>
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-[17px] text-[#343A36] leading-relaxed max-w-xl font-medium">
+            <p
+              className="text-sm sm:text-base lg:text-[17px] text-[#343A36] leading-relaxed max-w-xl font-medium animate-text-in"
+              style={{ animationDelay: '160ms' }}
+            >
               At Glory Speciality Dental Care, we believe everyone deserves a healthy, confident smile with expert, personalised dental care.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div
+              className="flex flex-wrap items-center gap-3.5 pt-1 animate-spring-in"
+              style={{ animationDelay: '260ms' }}
+            >
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#06452F] hover:bg-[#075638] text-white text-sm sm:text-base font-semibold shadow-subtle hover:shadow-card transition-all group"
+                className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#573011] hover:opacity-90 text-white text-sm sm:text-base font-semibold shadow-subtle hover:shadow-card transition-all duration-300 spring-ease hover:-translate-y-0.5 group"
               >
                 <span>Book Appointment</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -131,24 +140,28 @@ export default function HomePage() {
 
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-white text-[#06452F] border border-[#06452F]/20 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/95 hover:bg-white text-[#573011] border border-[#573011]/25 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-300 spring-ease hover:-translate-y-0.5"
               >
                 <span>Explore Services</span>
+                <ChevronRight className="w-4 h-4" />
               </a>
             </div>
 
             {/* Micro Trust Stats */}
-            <div className="pt-3 border-t border-[#06452F]/15 grid grid-cols-3 gap-4 max-w-lg">
+            <div
+              className="pt-3 border-t border-[#573011]/15 grid grid-cols-3 gap-4 max-w-lg animate-text-in"
+              style={{ animationDelay: '360ms' }}
+            >
               <div>
-                <p className="font-heading text-lg sm:text-xl font-black text-[#06452F]">15,000+</p>
+                <p className="font-heading text-lg sm:text-xl font-black text-[#573011]">15,000+</p>
                 <p className="text-[11px] text-[#747B76] font-medium">Smiles Preserved</p>
               </div>
               <div>
-                <p className="font-heading text-lg sm:text-xl font-black text-[#06452F]">13+ Years</p>
+                <p className="font-heading text-lg sm:text-xl font-black text-[#573011]">13+ Years</p>
                 <p className="text-[11px] text-[#747B76] font-medium">Specialist Experience</p>
               </div>
               <div>
-                <p className="font-heading text-lg sm:text-xl font-black text-[#06452F]">4.9 / 5.0 ★</p>
+                <p className="font-heading text-lg sm:text-xl font-black text-[#573011]">4.9 / 5.0 ★</p>
                 <p className="text-[11px] text-[#747B76] font-medium">Patient Satisfaction</p>
               </div>
             </div>
@@ -174,7 +187,7 @@ export default function HomePage() {
           
           {/* Left Headline */}
           <div className="lg:col-span-6">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#06452F] tracking-tight leading-[1.25]">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#573011] tracking-tight leading-[1.25]">
               A Clinic that provides <br className="hidden sm:inline" />
               top-quality care in your smile
             </h2>
@@ -182,7 +195,7 @@ export default function HomePage() {
 
           {/* Right Supporting Text with Vertical Divider Line */}
           <div className="lg:col-span-6 flex items-center">
-            <div className="hidden lg:block w-[1.5px] h-14 bg-[#B4CDBA] mr-8 shrink-0" />
+            <div className="hidden lg:block w-[1.5px] h-14 bg-[#D5BCA8] mr-8 shrink-0" />
             <p className="text-xs sm:text-sm text-[#343A36] leading-relaxed">
               At Glory Speciality Dental Care, we are dedicated to enhancing your smile with expert treatments, advanced technology, and a compassionate, patient-first approach.
             </p>
@@ -199,8 +212,8 @@ export default function HomePage() {
           
           {/* Left: The Doctors Photo Card with rounded green border */}
           <div className="lg:col-span-5 flex justify-center lg:justify-start">
-            <div className="rounded-[28px] p-1 border-2 border-[#075638] bg-white shadow-card overflow-hidden max-w-[420px] w-full">
-              <div className="rounded-[22px] overflow-hidden aspect-[4/3] sm:aspect-[1.35/1] bg-[#E7F0E9]">
+            <div className="rounded-[28px] p-1 border-2 border-[#573011] bg-white shadow-card overflow-hidden max-w-[420px] w-full">
+              <div className="rounded-[22px] overflow-hidden aspect-[4/3] sm:aspect-[1.35/1] bg-[#F5EDE6]">
                 <img
                   src="/images/dr-jithu-joseph.jpg"
                   alt="Dr. Jithu Joseph, MDS - Consultant Endodontist at Glory Speciality Dental Care"
@@ -216,7 +229,7 @@ export default function HomePage() {
               ABOUT US • GLORY SPECIALITY DENTAL CARE
             </span>
 
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#06452F] tracking-tight leading-[1.25]">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#573011] tracking-tight leading-[1.25]">
               Where Expertise Meets Compassionate Dental Care
             </h2>
 
@@ -224,14 +237,14 @@ export default function HomePage() {
               At Glory Speciality Dental Care, we believe that a healthy smile is an essential part of a healthy and confident life. Our goal is to provide comprehensive, ethical, and patient-centred dental care in a comfortable and welcoming environment.
             </p>
 
-            <p className="text-xs sm:text-sm font-semibold text-[#075638] tracking-wide">
+            <p className="text-xs sm:text-sm font-semibold text-[#573011] tracking-wide">
               Glory Speciality Dental Care — Caring for your smile, every step of the way.
             </p>
 
             <div className="pt-2">
               <a
                 href="/about"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#06452F] hover:bg-[#075638] text-white text-sm font-semibold transition-colors group"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-sm font-semibold transition-colors group"
               >
                 <span>About Us</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -251,14 +264,14 @@ export default function HomePage() {
         {/* Section Heading with flanking lines */}
         <div className="text-center space-y-2.5 max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-3">
-            <span className="w-10 h-[1px] bg-[#267653]/40 inline-block" />
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#06452F]">
+            <span className="w-10 h-[1px] bg-[#7A4820]/40 inline-block" />
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#573011]">
               OUR SERVICES
             </span>
-            <span className="w-10 h-[1px] bg-[#267653]/40 inline-block" />
+            <span className="w-10 h-[1px] bg-[#7A4820]/40 inline-block" />
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#06452F] tracking-tight">
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#573011] tracking-tight">
             Expert care for every smile
           </h2>
 
@@ -273,7 +286,7 @@ export default function HomePage() {
             <a
               key={service.title}
               href={`/services/${service.slug}`}
-              className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF3F8] via-[#E2EDF4] to-[#DBE8F0] border border-[#CCDCE6] p-3.5 sm:p-4 flex flex-col justify-between hover:shadow-card hover:border-[#075638]/60 transition-all duration-300 group"
+              className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF3F8] via-[#E2EDF4] to-[#DBE8F0] border border-[#CCDCE6] p-3.5 sm:p-4 flex flex-col justify-between hover:shadow-card hover:border-[#573011]/60 transition-all duration-300 group"
             >
               {/* 3D Blue Element Illustration */}
               <div className="w-full aspect-square rounded-xl overflow-hidden flex items-center justify-center mb-2">
@@ -286,12 +299,12 @@ export default function HomePage() {
 
               {/* Title & Arrow Button matching screenshot */}
               <div className="flex items-center justify-between gap-1 pt-2">
-                <span className="font-heading text-xs sm:text-[13px] font-bold text-[#06452F] group-hover:text-[#075638] transition-colors leading-tight">
+                <span className="font-heading text-xs sm:text-[13px] font-bold text-[#573011] group-hover:text-[#573011] transition-colors leading-tight">
                   {service.title}
                 </span>
                 
                 {/* Circle Arrow Button */}
-                <div className="w-6 h-6 rounded-full border border-[#06452F]/40 flex items-center justify-center text-[#06452F] group-hover:bg-[#06452F] group-hover:text-white transition-all shrink-0">
+                <div className="w-6 h-6 rounded-full border border-[#573011]/40 flex items-center justify-center text-[#573011] group-hover:bg-[#573011] group-hover:text-white transition-all shrink-0">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
@@ -303,7 +316,7 @@ export default function HomePage() {
         <div className="text-center pt-2">
           <a
             href="/services"
-            className="text-xs font-semibold text-[#075638] hover:underline inline-flex items-center gap-1.5"
+            className="text-xs font-semibold text-[#573011] hover:underline inline-flex items-center gap-1.5"
           >
             <span>Explore all 10 specialized clinical disciplines & procedures</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -312,59 +325,158 @@ export default function HomePage() {
 
       </section>
 
+      {/* =========================================================================
+          SECTION 4: CLINIC INTERIOR & TEAM GROUP GALLERY (Pinterest Masonry)
+          ========================================================================= */}
+      <Reveal>
+        <section className="space-y-8">
+          <SectionHeading
+            title="Inside Glory Speciality Dental Care"
+            subtitle="Explore our modern clinical operatories, Glory's Play Villa kids zone, CBCT imaging suite, and our dedicated care team."
+          />
+          <MasonryGallery
+            photos={interiorAndTeamPhotos}
+            showFilters={true}
+            collapsedHeightClass="max-h-[560px] sm:max-h-[650px]"
+          />
+        </section>
+      </Reveal>
+
 
 
       {/* =========================================================================
-          LEAD MAGNET NO. 1: FREE SMILE ASSESSMENT (Interactive 6-step Quiz)
+          CLINIC TOUR VIDEO & AWARENESS POSTERS
           ========================================================================= */}
-      <section className="space-y-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#075638]">
-            Interactive Diagnostic Preview
-          </span>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#06452F]">
-            Take the Free Smile Assessment
-          </h2>
-          <p className="text-xs sm:text-sm text-[#747B76]">
-            Answer 6 simple clinical questions in under 2 minutes. Receive a confidential specialist pathway summary detailing recommended treatments and indicative costs.
-          </p>
-        </div>
+      <Reveal>
+        <section className="space-y-12">
+          {/* Optimized Lazy-Loading Clinic Tour Video */}
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5">
+              <div className="max-w-[320px] sm:max-w-[350px] mx-auto">
+                <ClinicVideoPlayer
+                  src="/videos/glory-clinic-tour.mp4"
+                  poster="/videos/glory-clinic-tour-poster.jpg"
+                  title="Walk Inside Glory Dental"
+                  subtitle="A closer look at our operatories, sterilization room & patient lounge."
+                  badge="Clinic Tour"
+                  aspectClass="aspect-[9/16]"
+                />
+              </div>
+            </div>
 
-        <SmileAssessmentQuiz />
-      </section>
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#573011] leading-tight">
+                Designed for Comfort, Precision & Family Care
+              </h2>
+              <p className="text-sm sm:text-base text-[#343A36] leading-relaxed">
+                Step inside our Karyavattom clinic—featuring dedicated adult and paediatric operatories, Glory’s Play Villa for children, a private Mother’s Lounge, NewTom 3D CBCT digital imaging, and Class B hospital-grade sterilization.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {[
+                  'Dedicated Paediatric Suite & Play Villa',
+                  'NewTom 3D CBCT & Digital Scanning',
+                  'Class B Autoclave Sterilization Zone',
+                  'Private Mother’s Lounge & Family Seating',
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#573011] bg-[#FAF5F0] p-3 rounded-xl border border-[#EAE2DB]">
+                    <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => openBooking()}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#573011] hover:opacity-90 text-white text-xs sm:text-sm font-semibold shadow-subtle transition-all"
+                >
+                  <span>Book a Clinic Visit</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="/about"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#573011] text-[#573011] hover:bg-[#F5EDE6] text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span>Watch Inauguration & Story</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Patient Awareness Posters (Pinterest Masonry) */}
+          <div className="space-y-6">
+            <SectionHeading
+              title="Patient Education & Smile Care Guides"
+              subtitle="Helpful visual guides from our specialists on clear aligners, retainers, and everyday oral care."
+            />
+            <MasonryGallery
+              photos={posterPhotos}
+              showFilters={false}
+              defaultExpanded={true}
+            />
+          </div>
+        </section>
+      </Reveal>
+
+      {/* =========================================================================
+          FREE SMILE ASSESSMENT (Interactive 3-step Quiz)
+          ========================================================================= */}
+      <Reveal>
+        <section className="space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#573011]">
+              Take the Free Smile Assessment
+            </h2>
+            <p className="text-xs sm:text-sm text-[#747B76]">
+              Answer 3 quick questions in 30 seconds to get a personalised specialist recommendation.
+            </p>
+            <div className="pt-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#573011] bg-[#F5EDE6] px-3 py-1 rounded-full border border-[#EAE2DB]">
+                <Clock className="w-3 h-3" />
+                <span>Tap an option below to begin</span>
+              </span>
+            </div>
+          </div>
+
+          <SmileAssessmentQuiz />
+        </section>
+      </Reveal>
 
       {/* =========================================================================
           BEFORE & AFTER TRANSFORMATIONS (Interactive Sliders)
           ========================================================================= */}
-      <section className="space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <SectionHeading
-              badge="Clinical Results"
-              title="Real Smiles, Real Transformations"
-              subtitle="Ethical, documented patient transformations. No retouching, no filters, and no artificial enhancement."
-              centered={false}
-            />
+      <Reveal>
+        <section className="space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <SectionHeading
+                title="Real Smiles, Real Transformations"
+                subtitle="Ethical, documented patient transformations. Drag the center handle left or right to compare before and after."
+                centered={false}
+              />
+            </div>
+            <div className="shrink-0 flex items-center gap-3">
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#573011] bg-[#F5EDE6] px-3.5 py-2 rounded-full border border-[#EAE2DB]">
+                <span>↔ Drag sliders to compare</span>
+              </span>
+              <a
+                href="/before-and-after"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#573011] text-[#573011] hover:bg-[#F5EDE6] text-xs sm:text-sm font-semibold transition-colors"
+              >
+                <span>View Full Gallery</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
-          <div className="shrink-0">
-            <a
-              href="/before-and-after"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#075638] text-[#075638] hover:bg-[#E7F0E9] text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <span>View Full Gallery (8+ Cases)</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {beforeAfterCases.slice(0, 4).map((c) => (
             <div
               key={c.id}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle p-5 sm:p-6 space-y-4 hover:shadow-card transition-shadow"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle p-5 sm:p-6 space-y-4 hover:shadow-card transition-shadow"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E7F0E9] text-[#075638]">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F5EDE6] text-[#573011]">
                   {c.treatmentType}
                 </span>
                 <span className="text-xs text-[#747B76] font-medium">
@@ -372,7 +484,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h3 className="font-heading text-lg font-bold text-[#06452F] line-clamp-1">
+              <h3 className="font-heading text-lg font-bold text-[#573011] line-clamp-1">
                 {c.title}
               </h3>
 
@@ -386,13 +498,13 @@ export default function HomePage() {
                 {c.shortSummary}
               </p>
 
-              <div className="pt-2 border-t border-[#E5EAE5] flex items-center justify-between text-xs">
+              <div className="pt-2 border-t border-[#EAE2DB] flex items-center justify-between text-xs">
                 <span className="text-[#343A36] font-medium">
                   Specialist: {c.consultantName}
                 </span>
                 <a
                   href="/before-and-after"
-                  className="text-[#075638] font-bold hover:underline flex items-center gap-1"
+                  className="text-[#573011] font-bold hover:underline flex items-center gap-1"
                 >
                   View Case Details <ChevronRight className="w-3.5 h-3.5" />
                 </a>
@@ -401,6 +513,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* =========================================================================
           MEET THE CONSULTANTS (Specialist Preview)
@@ -416,25 +529,25 @@ export default function HomePage() {
           {doctorsData.map((doc) => (
             <div
               key={doc.slug}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card transition-shadow group"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card transition-shadow group"
             >
               <div>
-                <div className="aspect-[4/5] overflow-hidden bg-[#E7F0E9] relative">
+                <div className="aspect-[4/5] overflow-hidden bg-[#F5EDE6] relative">
                   <img
                     src={doc.image}
                     alt={doc.name}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-[#06452F]/90 backdrop-blur-sm text-white text-[11px] font-bold">
+                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-[#573011]/90 backdrop-blur-sm text-white text-[11px] font-bold">
                     {doc.experienceYears} Experience
                   </div>
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <h3 className="font-heading text-base font-extrabold text-[#06452F]">
+                  <h3 className="font-heading text-base font-extrabold text-[#573011]">
                     {doc.name}
                   </h3>
-                  <p className="text-xs font-semibold text-[#075638]">
+                  <p className="text-xs font-semibold text-[#573011]">
                     {doc.designation}
                   </p>
                   <p className="text-[11px] text-[#747B76]">
@@ -446,7 +559,7 @@ export default function HomePage() {
               <div className="p-5 pt-0">
                 <a
                   href={`/specialists/${doc.slug}`}
-                  className="w-full py-2.5 rounded-full border border-[#075638] text-[#075638] hover:bg-[#075638] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2.5 rounded-full border border-[#573011] text-[#573011] hover:bg-[#573011] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>View Specialist Profile</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -471,11 +584,11 @@ export default function HomePage() {
           {videoTestimonials.slice(0, 3).map((video) => (
             <div
               key={video.id}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle overflow-hidden flex flex-col justify-between group hover:shadow-card transition-shadow"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between group hover:shadow-card transition-shadow"
             >
               <div
                 onClick={() => setActiveVideo(video)}
-                className="aspect-video relative overflow-hidden bg-[#06452F] cursor-pointer"
+                className="aspect-video relative overflow-hidden bg-[#573011] cursor-pointer"
               >
                 <img
                   src={video.thumbnailUrl}
@@ -483,8 +596,8 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-white/90 text-[#075638] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <Play className="w-5 h-5 fill-[#075638] translate-x-0.5" />
+                  <div className="w-12 h-12 rounded-full bg-white/90 text-[#573011] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <Play className="w-5 h-5 fill-[#573011] translate-x-0.5" />
                   </div>
                 </div>
                 <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-semibold">
@@ -494,7 +607,7 @@ export default function HomePage() {
 
               <div className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-[#075638]">
+                  <span className="text-[11px] font-bold text-[#573011]">
                     {video.treatment}
                   </span>
                   <div className="flex text-amber-500">
@@ -508,12 +621,12 @@ export default function HomePage() {
                   "{video.quoteSnippet}"
                 </p>
 
-                <div className="pt-2 border-t border-[#E5EAE5] flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#06452F]">{video.patientName}</span>
+                <div className="pt-2 border-t border-[#EAE2DB] flex items-center justify-between text-xs">
+                  <span className="font-bold text-[#573011]">{video.patientName}</span>
                   <button
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="text-[#075638] font-semibold hover:underline"
+                    className="text-[#573011] font-semibold hover:underline"
                   >
                     Watch Story →
                   </button>
@@ -528,13 +641,13 @@ export default function HomePage() {
           CHARGES & PACKAGES PREVIEW
           ========================================================================= */}
       <section>
-        <div className="bg-[#E7F0E9]/60 rounded-3xl p-8 sm:p-12 border border-[#267653]/15">
+        <div className="bg-[#F5EDE6]/60 rounded-3xl p-8 sm:p-12 border border-[#7A4820]/15">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#075638] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#573011] block mb-1">
                 Transparent Pricing
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#06452F]">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#573011]">
                 Transparent Pricing, No Surprises
               </h2>
               <p className="text-sm text-[#747B76] max-w-xl mt-2">
@@ -544,7 +657,7 @@ export default function HomePage() {
 
             <a
               href="/pricing"
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#075638] text-white text-xs sm:text-sm font-semibold hover:bg-[#06452F] transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#573011] text-white text-xs sm:text-sm font-semibold hover:bg-[#573011] transition-colors"
             >
               <span>See Full Price List (22 Procedures)</span>
               <ArrowRight className="w-4 h-4" />
@@ -555,19 +668,19 @@ export default function HomePage() {
             {treatmentPackages.slice(0, 3).map((pkg) => (
               <div
                 key={pkg.id}
-                className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle p-6 flex flex-col justify-between"
+                className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle p-6 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] bg-[#E7F0E9] px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full">
                       {pkg.badge}
                     </span>
-                    <span className="text-sm font-extrabold text-[#06452F]">
+                    <span className="text-sm font-extrabold text-[#573011]">
                       From {pkg.startingPrice}
                     </span>
                   </div>
 
-                  <h4 className="font-heading text-lg font-bold text-[#06452F]">
+                  <h4 className="font-heading text-lg font-bold text-[#573011]">
                     {pkg.name}
                   </h4>
 
@@ -575,10 +688,10 @@ export default function HomePage() {
                     {pkg.description}
                   </p>
 
-                  <ul className="space-y-2 text-xs text-[#343A36] pt-2 border-t border-[#E5EAE5]">
+                  <ul className="space-y-2 text-xs text-[#343A36] pt-2 border-t border-[#EAE2DB]">
                     {pkg.inclusions.slice(0, 3).map((inc, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#573011] shrink-0 mt-0.5" />
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -588,7 +701,7 @@ export default function HomePage() {
                 <div className="pt-6">
                   <a
                     href="/pricing"
-                    className="w-full py-2.5 rounded-full bg-[#F8F8F5] hover:bg-[#E7F0E9] text-[#075638] text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
+                    className="w-full py-2.5 rounded-full bg-[#F8F8F5] hover:bg-[#F5EDE6] text-[#573011] text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
                   >
                     <span>View Package Details</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -604,7 +717,7 @@ export default function HomePage() {
           THE GLORY EXPERIENCE (4-Step Journey)
           ========================================================================= */}
       <section>
-        <div className="bg-white rounded-3xl border border-[#E5EAE5] shadow-card p-8 sm:p-12 lg:p-16">
+        <div className="bg-white rounded-3xl border border-[#EAE2DB] shadow-card p-8 sm:p-12 lg:p-16">
           <SectionHeading
             badge="The Patient Journey"
             title="Your Anxiety-Free Journey"
@@ -635,10 +748,10 @@ export default function HomePage() {
               },
             ].map((st) => (
               <div key={st.step} className="space-y-3 relative">
-                <span className="font-heading text-4xl font-extrabold text-[#E7F0E9] block">
+                <span className="font-heading text-4xl font-extrabold text-[#F5EDE6] block">
                   {st.step}
                 </span>
-                <h4 className="font-heading text-base font-bold text-[#06452F]">
+                <h4 className="font-heading text-base font-bold text-[#573011]">
                   {st.title}
                 </h4>
                 <p className="text-xs text-[#747B76] leading-relaxed">
@@ -663,16 +776,16 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           {/* Card 1: Digital Intraoral Scanning */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-[#075638] transition-all flex flex-col justify-between group">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-[#573011] transition-all flex flex-col justify-between group">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Cpu className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] block">
                   Precision 3D Diagnostics
                 </span>
-                <h3 className="font-heading text-xl font-bold text-[#06452F]">
+                <h3 className="font-heading text-xl font-bold text-[#573011]">
                   Digital Intraoral Scanning
                 </h3>
               </div>
@@ -681,33 +794,33 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-[#E5EAE5] space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="pt-6 mt-6 border-t border-[#EAE2DB] space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>No messy, gag-inducing putty impressions</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Instant 3D digital visualization & planning</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Flawless fit for crowns, inlays & aligners</span>
               </div>
             </div>
           </div>
 
           {/* Card 2: Advanced Sterilization & Infection Control */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-[#075638] transition-all flex flex-col justify-between group">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-[#573011] transition-all flex flex-col justify-between group">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] block">
                   Hospital-Grade Hygiene
                 </span>
-                <h3 className="font-heading text-xl font-bold text-[#06452F]">
+                <h3 className="font-heading text-xl font-bold text-[#573011]">
                   Advanced Sterilization & Infection Control
                 </h3>
               </div>
@@ -716,33 +829,33 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-[#E5EAE5] space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="pt-6 mt-6 border-t border-[#EAE2DB] space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Medical Class B vacuum autoclave cycle</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Vacuum-sealed pouches opened in your presence</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Zero cross-contamination protocols</span>
               </div>
             </div>
           </div>
 
           {/* Card 3: Technology with a Human Touch */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-[#075638] transition-all flex flex-col justify-between group">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-[#573011] transition-all flex flex-col justify-between group">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <HeartHandshake className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] block">
                   Patient-Centred Philosophy
                 </span>
-                <h3 className="font-heading text-xl font-bold text-[#06452F]">
+                <h3 className="font-heading text-xl font-bold text-[#573011]">
                   Technology with a Human Touch
                 </h3>
               </div>
@@ -751,17 +864,17 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-[#E5EAE5] space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="pt-6 mt-6 border-t border-[#EAE2DB] space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Personalized, unhurried specialist consultation</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>100% upfront transparency & clear dialogue</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06452F]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#573011]">
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0" />
                 <span>Compassionate, comforting chairside manner</span>
               </div>
             </div>
@@ -774,15 +887,15 @@ export default function HomePage() {
           LEAD MAGNET NO. 2 (Free Dental Health Guide)
           ========================================================================= */}
       <section>
-        <div className="rounded-3xl bg-[#06452F] text-white p-8 sm:p-12 shadow-card flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="rounded-3xl bg-[#573011] text-white p-8 sm:p-12 shadow-card flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-300 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-200 block">
               Free Lead Magnet Guide (Downloadable PDF)
             </span>
             <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
               10 Things Every Parent Should Know About Their Child’s Dental Health
             </h3>
-            <p className="text-xs sm:text-sm text-[#E7F0E9]/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F5EDE6]/90 leading-relaxed">
               Written by Dr. Ananya Sharma, MDS. Learn how airway screening, diet timing, and painless sealants prevent complex orthodontic braces and dental decay.
             </p>
           </div>
@@ -790,9 +903,9 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setIsGuideModalOpen(true)}
-            className="shrink-0 px-6 py-3.5 rounded-full bg-white text-[#06452F] hover:bg-[#E7F0E9] text-xs sm:text-sm font-bold flex items-center gap-2 shadow-elevated transition-transform hover:scale-105"
+            className="shrink-0 px-6 py-3.5 rounded-full bg-white text-[#573011] hover:bg-[#F5EDE6] text-xs sm:text-sm font-bold flex items-center gap-2 shadow-elevated transition-transform hover:scale-105"
           >
-            <Download className="w-4 h-4 text-[#075638]" />
+            <Download className="w-4 h-4 text-[#573011]" />
             <span>Download Free Parent Guide</span>
           </button>
         </div>
@@ -814,21 +927,21 @@ export default function HomePage() {
             return (
               <div
                 key={faq.id}
-                className="rounded-2xl border border-[#E5EAE5] bg-white overflow-hidden shadow-subtle transition-all"
+                className="rounded-2xl border border-[#EAE2DB] bg-white overflow-hidden shadow-subtle transition-all"
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(index)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-sm sm:text-base text-[#06452F] hover:text-[#075638]"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-sm sm:text-base text-[#573011] hover:text-[#573011]"
                 >
                   <span>{faq.question}</span>
-                  <div className="shrink-0 w-8 h-8 rounded-full bg-[#E7F0E9] flex items-center justify-center text-[#075638]">
+                  <div className="shrink-0 w-8 h-8 rounded-full bg-[#F5EDE6] flex items-center justify-center text-[#573011]">
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#747B76] leading-relaxed border-t border-[#E5EAE5]/60 bg-[#F8F8F5]/50 animate-in fade-in duration-200">
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#747B76] leading-relaxed border-t border-[#EAE2DB]/60 bg-[#F8F8F5]/50 animate-in fade-in duration-200">
                     {faq.answer}
                   </div>
                 )}
@@ -840,7 +953,7 @@ export default function HomePage() {
         <div className="text-center pt-2">
           <a
             href="/faqs"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#075638] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#573011] hover:underline"
           >
             <span>See All Frequently Asked Questions (10+ Topics)</span>
             <ArrowRight className="w-4 h-4" />
@@ -852,27 +965,24 @@ export default function HomePage() {
           FOOTER CONSULTATION INTAKE
           ========================================================================= */}
       <section className="pb-12">
-        <div className="rounded-3xl lg:rounded-[2.5rem] bg-[#06452F] text-white p-8 sm:p-12 lg:p-16 shadow-card">
+        <div className="rounded-3xl lg:rounded-[2.5rem] bg-[#573011] text-white p-8 sm:p-12 lg:p-16 shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
-                Start Your Smile Journey
-              </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white leading-tight">
                 Let’s Start Your Smile Journey
               </h2>
-              <p className="text-xs sm:text-sm text-[#E7F0E9]/80 leading-relaxed max-w-md">
+              <p className="text-xs sm:text-sm text-[#F5EDE6]/80 leading-relaxed max-w-md">
                 Book a no-obligation clinical consultation with our specialist team. We will examine your teeth, answer your questions, and formulate a clear, comfortable plan.
               </p>
 
-              <div className="pt-4 space-y-2 text-xs text-[#E7F0E9]/80">
+              <div className="pt-4 space-y-2 text-xs text-[#F5EDE6]/80">
                 <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-emerald-400" />
+                  <Phone className="w-4 h-4 text-amber-300" />
                   <span>Direct Line: +91 98765 43210</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-emerald-400" />
+                  <MessageSquare className="w-4 h-4 text-amber-300" />
                   <span>WhatsApp Concierge: +91 98765 43210</span>
                 </div>
               </div>
@@ -880,13 +990,13 @@ export default function HomePage() {
 
             {/* Quick Consultation Request Form */}
             <div className="lg:col-span-6 bg-white text-[#343A36] rounded-2xl p-6 sm:p-8 shadow-card">
-              <h4 className="font-heading font-bold text-base text-[#06452F] mb-4">
+              <h4 className="font-heading font-bold text-base text-[#573011] mb-4">
                 Request a Consultation
               </h4>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  alert('Thank you! Our patient concierge has received your request and will contact you within 2 hours.');
+                  alert('Thank you! Our patient concierge has received your request and will contact you shortly.');
                 }}
                 className="space-y-3"
               >
@@ -895,41 +1005,39 @@ export default function HomePage() {
                     type="text"
                     required
                     placeholder="Full Name"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
-                    type="tel"
-                    required
-                    placeholder="Phone / WhatsApp"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
-                  />
-                  <input
                     type="email"
                     required
                     placeholder="Email Address"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Phone / WhatsApp"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
                   />
                 </div>
                 <div>
-                  <select className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#075638]">
-                    <option>Treatment of Interest...</option>
-                    {servicesData.map((s) => (
-                      <option key={s.slug} value={s.title}>{s.title}</option>
+                  <select
+                    defaultValue="Choose best for me"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#573011]"
+                  >
+                    <option value="Choose best for me">Choose best for me</option>
+                    {doctorsData.map((doc) => (
+                      <option key={doc.slug} value={doc.name}>
+                        {doc.name} ({doc.designation.split('|')[0].trim()})
+                      </option>
                     ))}
                   </select>
                 </div>
-                <div>
-                  <textarea
-                    rows={2}
-                    placeholder="Tell us about your dental concern..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
-                  />
-                </div>
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs sm:text-sm font-bold shadow-subtle transition-all"
+                  className="w-full py-3 rounded-full bg-[#573011] hover:opacity-90 text-white text-xs sm:text-sm font-bold shadow-subtle transition-all"
                 >
                   Request My Consultation
                 </button>
@@ -950,6 +1058,8 @@ export default function HomePage() {
         testimonial={activeVideo}
         onClose={() => setActiveVideo(null)}
       />
+
+      <HomeLeadModal />
 
       </div>
     </div>

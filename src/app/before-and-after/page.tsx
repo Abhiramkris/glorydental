@@ -40,11 +40,11 @@ export default function BeforeAfterGalleryPage() {
       </div>
 
       {/* Featured Case Study Hero Slider */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card p-6 sm:p-10">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-6 sm:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <div className="lg:col-span-7">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] bg-[#E7F0E9] px-3 py-1 rounded-full inline-block mb-3">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] bg-[#F5EDE6] px-3 py-1 rounded-full inline-block mb-3">
               Featured Case Transformation
             </span>
             <BeforeAfterSlider
@@ -55,7 +55,7 @@ export default function BeforeAfterGalleryPage() {
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#06452F] leading-snug">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#573011] leading-snug">
               {featuredCase.title}
             </h3>
             
@@ -63,22 +63,22 @@ export default function BeforeAfterGalleryPage() {
               {featuredCase.shortSummary}
             </p>
 
-            <div className="p-4 rounded-2xl bg-[#F8F8F5] border border-[#E5EAE5] space-y-2 text-xs">
+            <div className="p-4 rounded-2xl bg-[#F8F8F5] border border-[#EAE2DB] space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-[#747B76]">Treatment Discipline:</span>
-                <span className="font-bold text-[#06452F]">{featuredCase.treatmentType}</span>
+                <span className="font-bold text-[#573011]">{featuredCase.treatmentType}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#747B76]">Clinical Timeline:</span>
-                <span className="font-bold text-[#06452F]">{featuredCase.durationText}</span>
+                <span className="font-bold text-[#573011]">{featuredCase.durationText}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#747B76]">Lead Specialist:</span>
-                <span className="font-bold text-[#075638]">{featuredCase.consultantName}</span>
+                <span className="font-bold text-[#573011]">{featuredCase.consultantName}</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-[#747B76] italic bg-[#E7F0E9]/50 p-3 rounded-xl border border-[#267653]/10">
+            <p className="text-[11px] text-[#747B76] italic bg-[#F5EDE6]/50 p-3 rounded-xl border border-[#7A4820]/10">
               "{featuredCase.clinicalNotes}"
             </p>
 
@@ -86,7 +86,7 @@ export default function BeforeAfterGalleryPage() {
               <button
                 type="button"
                 onClick={() => openBooking(featuredCase.consultantName, featuredCase.treatmentType)}
-                className="w-full py-3 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs font-bold shadow-subtle transition-all"
+                className="w-full py-3 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs font-bold shadow-subtle transition-all"
               >
                 Book Similar Transformation Review
               </button>
@@ -97,9 +97,9 @@ export default function BeforeAfterGalleryPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white rounded-3xl border border-[#E5EAE5] p-6 shadow-subtle space-y-4">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#06452F]">
-          <Filter className="w-4 h-4 text-[#075638]" />
+      <div className="bg-white rounded-3xl border border-[#EAE2DB] p-6 shadow-subtle space-y-4">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#573011]">
+          <Filter className="w-4 h-4 text-[#573011]" />
           <span>Filter Gallery Cases</span>
         </div>
 
@@ -114,8 +114,8 @@ export default function BeforeAfterGalleryPage() {
                 onClick={() => setSelectedTreatment(t)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   selectedTreatment === t
-                    ? 'bg-[#075638] text-white shadow-subtle'
-                    : 'bg-[#F8F8F5] text-[#343A36] border border-[#E5EAE5] hover:bg-[#E7F0E9]'
+                    ? 'bg-[#573011] text-white shadow-subtle'
+                    : 'bg-[#F8F8F5] text-[#343A36] border border-[#EAE2DB] hover:bg-[#F5EDE6]'
                 }`}
               >
                 {t}
@@ -125,7 +125,7 @@ export default function BeforeAfterGalleryPage() {
         </div>
 
         {/* Age Group & Duration Filters */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E5EAE5]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#EAE2DB]">
           <div>
             <span className="text-xs text-[#747B76] block mb-1">Age Group:</span>
             <div className="flex flex-wrap gap-2">
@@ -136,8 +136,8 @@ export default function BeforeAfterGalleryPage() {
                   onClick={() => setSelectedAge(a)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     selectedAge === a
-                      ? 'bg-[#267653] text-white'
-                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#E5EAE5]'
+                      ? 'bg-[#7A4820] text-white'
+                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#EAE2DB]'
                   }`}
                 >
                   {a}
@@ -156,8 +156,8 @@ export default function BeforeAfterGalleryPage() {
                   onClick={() => setSelectedDuration(d)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     selectedDuration === d
-                      ? 'bg-[#267653] text-white'
-                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#E5EAE5]'
+                      ? 'bg-[#7A4820] text-white'
+                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#EAE2DB]'
                   }`}
                 >
                   {d}
@@ -173,17 +173,17 @@ export default function BeforeAfterGalleryPage() {
         {filteredCases.map((c) => (
           <div
             key={c.id}
-            className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle p-5 flex flex-col justify-between hover:shadow-card transition-shadow"
+            className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle p-5 flex flex-col justify-between hover:shadow-card transition-shadow"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#075638] bg-[#E7F0E9] px-2.5 py-0.5 rounded-full">
+                <span className="font-bold text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full">
                   {c.treatmentType}
                 </span>
                 <span className="text-[#747B76]">{c.durationText}</span>
               </div>
 
-              <h4 className="font-heading text-base font-bold text-[#06452F] line-clamp-1">
+              <h4 className="font-heading text-base font-bold text-[#573011] line-clamp-1">
                 {c.title}
               </h4>
 
@@ -198,12 +198,12 @@ export default function BeforeAfterGalleryPage() {
               </p>
             </div>
 
-            <div className="pt-4 mt-3 border-t border-[#E5EAE5] flex items-center justify-between text-xs">
+            <div className="pt-4 mt-3 border-t border-[#EAE2DB] flex items-center justify-between text-xs">
               <span className="text-[#343A36] font-medium">{c.consultantName.split(',')[0]}</span>
               <button
                 type="button"
                 onClick={() => openBooking(c.consultantName, c.treatmentType)}
-                className="text-[#075638] font-bold hover:underline"
+                className="text-[#573011] font-bold hover:underline"
               >
                 Consultation →
               </button>
@@ -213,10 +213,10 @@ export default function BeforeAfterGalleryPage() {
       </div>
 
       {/* Consent & Ethics Note (Strict requirement from PDF Page 9) */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 space-y-3 shadow-subtle">
-        <div className="flex items-center gap-2.5 text-[#075638]">
-          <ShieldCheck className="w-5 h-5 text-emerald-600" />
-          <h4 className="font-heading text-base font-bold text-[#06452F]">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 space-y-3 shadow-subtle">
+        <div className="flex items-center gap-2.5 text-[#573011]">
+          <ShieldCheck className="w-5 h-5 text-[#573011]" />
+          <h4 className="font-heading text-base font-bold text-[#573011]">
             Clinical Consent & Photography Ethics Statement
           </h4>
         </div>
@@ -226,18 +226,18 @@ export default function BeforeAfterGalleryPage() {
       </div>
 
       {/* Bottom CTA */}
-      <div className="rounded-3xl bg-[#06452F] text-white p-8 sm:p-12 text-center space-y-4">
+      <div className="rounded-3xl bg-[#573011] text-white p-8 sm:p-12 text-center space-y-4">
         <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
           Ready for Your Transformation?
         </h3>
-        <p className="text-xs sm:text-sm text-[#E7F0E9]/80 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F5EDE6]/80 max-w-xl mx-auto leading-relaxed">
           Book a private consultation to discuss your smile goals and review similar case studies with your specialist.
         </p>
         <div className="pt-2">
           <button
             type="button"
             onClick={() => openBooking()}
-            className="px-8 py-3.5 rounded-full bg-white text-[#06452F] hover:bg-[#E7F0E9] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
+            className="px-8 py-3.5 rounded-full bg-white text-[#573011] hover:bg-[#F5EDE6] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
           >
             Book a Free Smile Consultation
           </button>

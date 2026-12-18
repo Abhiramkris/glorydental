@@ -55,7 +55,7 @@ export default function BeforeAfterSlider({
   return (
     <div
       ref={containerRef}
-      className={`relative select-none overflow-hidden rounded-2xl border border-[#E5EAE5] bg-[#E7F0E9] ${aspectRatio} ${className}`}
+      className={`relative select-none overflow-hidden rounded-2xl border border-[#EAE2DB] bg-[#F5EDE6] ${aspectRatio} ${className}`}
       onMouseDown={() => setIsDragging(true)}
       onMouseUp={() => setIsDragging(false)}
       onMouseLeave={() => setIsDragging(false)}
@@ -93,14 +93,14 @@ export default function BeforeAfterSlider({
 
       {/* BEFORE Badge */}
       <div className="absolute top-3 left-3 z-10 pointer-events-none">
-        <span className="px-2.5 py-1 rounded-md bg-[#06452F]/80 backdrop-blur-sm text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
+        <span className="px-2.5 py-1 rounded-md bg-[#573011]/80 backdrop-blur-sm text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
           Before
         </span>
       </div>
 
       {/* AFTER Badge */}
       <div className="absolute top-3 right-3 z-10 pointer-events-none">
-        <span className="px-2.5 py-1 rounded-md bg-[#075638]/90 backdrop-blur-sm text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
+        <span className="px-2.5 py-1 rounded-md bg-[#573011]/90 backdrop-blur-sm text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
           After
         </span>
       </div>
@@ -112,7 +112,7 @@ export default function BeforeAfterSlider({
       >
         {/* Draggable circle button */}
         <div 
-          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border-2 border-[#075638] shadow-card flex items-center justify-center text-[#075638] cursor-ew-resize pointer-events-auto"
+          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border-2 border-[#573011] shadow-card flex items-center justify-center text-[#573011] cursor-ew-resize pointer-events-auto"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">
             <polyline points="15 18 9 12 15 6" />

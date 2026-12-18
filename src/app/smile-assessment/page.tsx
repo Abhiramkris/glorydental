@@ -38,11 +38,11 @@ export default function SmileAssessmentPage() {
           { step: '3', title: 'Personalised Report', desc: 'Receive an instant diagnostic summary report detailing procedure options and costs.' },
           { step: '4', title: 'Free Review Visit', desc: 'Optional priority consultation to discuss 3D digital simulation and next steps.' },
         ].map((s) => (
-          <div key={s.step} className="p-5 rounded-2xl bg-white border border-[#E5EAE5] shadow-subtle space-y-1.5">
-            <span className="w-7 h-7 rounded-full bg-[#E7F0E9] text-[#075638] font-extrabold text-xs flex items-center justify-center">
+          <div key={s.step} className="p-5 rounded-2xl bg-white border border-[#EAE2DB] shadow-subtle space-y-1.5">
+            <span className="w-7 h-7 rounded-full bg-[#F5EDE6] text-[#573011] font-extrabold text-xs flex items-center justify-center">
               {s.step}
             </span>
-            <h4 className="font-heading text-sm font-bold text-[#06452F]">{s.title}</h4>
+            <h4 className="font-heading text-sm font-bold text-[#573011]">{s.title}</h4>
             <p className="text-xs text-[#747B76]">{s.desc}</p>
           </div>
         ))}
@@ -56,9 +56,9 @@ export default function SmileAssessmentPage() {
       {/* What You'll Receive & Privacy Assurance */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         
-        <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 space-y-4 shadow-subtle">
-          <h3 className="font-heading text-lg font-bold text-[#06452F] flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#075638]" />
+        <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 space-y-4 shadow-subtle">
+          <h3 className="font-heading text-lg font-bold text-[#573011] flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#573011]" />
             What You’ll Receive in Your Report
           </h3>
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#343A36]">
@@ -70,18 +70,18 @@ export default function SmileAssessmentPage() {
               'Next-step guidance and priority booking access with zero obligation.'
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#573011] shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-[#E7F0E9]/60 border border-[#267653]/15 p-6 sm:p-8 space-y-4 flex flex-col justify-between">
+        <div className="rounded-3xl bg-[#F5EDE6]/60 border border-[#7A4820]/15 p-6 sm:p-8 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-[#075638]">
-              <ShieldCheck className="w-5 h-5 text-emerald-700" />
-              <h3 className="font-heading text-lg font-bold text-[#06452F]">
+            <div className="flex items-center gap-2 text-[#573011]">
+              <ShieldCheck className="w-5 h-5 text-[#573011]" />
+              <h3 className="font-heading text-lg font-bold text-[#573011]">
                 Our Privacy & Ethical Assurance
               </h3>
             </div>
@@ -90,21 +90,21 @@ export default function SmileAssessmentPage() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-[#267653]/15 flex items-center justify-between text-xs">
-            <span className="text-[#075638] font-semibold">ISO 9001:2015 Medical Data Compliance</span>
-            <span className="text-emerald-800 font-bold">100% Spam Free</span>
+          <div className="pt-4 border-t border-[#7A4820]/15 flex items-center justify-between text-xs">
+            <span className="text-[#573011] font-semibold">ISO 9001:2015 Medical Data Compliance</span>
+            <span className="text-[#573011] font-bold">100% Spam Free</span>
           </div>
         </div>
 
       </div>
 
       {/* Alternate Lead Magnet No. 2 Box */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011]">
             Alternate Parent Resource
           </span>
-          <h4 className="font-heading text-lg font-bold text-[#06452F]">
+          <h4 className="font-heading text-lg font-bold text-[#573011]">
             Looking for Pediatric Dental Advice Instead?
           </h4>
           <p className="text-xs text-[#747B76]">
@@ -115,7 +115,7 @@ export default function SmileAssessmentPage() {
         <button
           type="button"
           onClick={() => setIsGuideOpen(true)}
-          className="shrink-0 px-5 py-2.5 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+          className="shrink-0 px-5 py-2.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Download Free Parent PDF</span>

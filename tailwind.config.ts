@@ -11,26 +11,26 @@ const config: Config = {
     extend: {
       colors: {
         forest: {
-          DEFAULT: "#075638",
-          deep: "#06452F",
-          secondary: "#267653",
-          light: "#E7F0E9",
-          tint: "#F0F5F1",
+          DEFAULT: "#573011",
+          deep: "#43240B",
+          secondary: "#7A4820",
+          light: "#F5EDE6",
+          tint: "#FAF5F0",
         },
         sage: {
-          50: "#F4F7F5",
-          100: "#E7F0E9",
-          200: "#D3E2D6",
-          300: "#B4CDBA",
-          400: "#8FB398",
-          500: "#6D9877",
-          600: "#507959",
+          50: "#FAF7F4",
+          100: "#F5EDE6",
+          200: "#EADBD0",
+          300: "#D5BCA8",
+          400: "#B8977D",
+          500: "#987456",
+          600: "#7A4820",
         },
         surface: {
           warm: "#F8F8F5",
           white: "#FFFFFF",
           muted: "#F3F4F1",
-          border: "#E5EAE5",
+          border: "#EAE2DB",
         },
         ink: {
           primary: "#343A36",
@@ -50,9 +50,9 @@ const config: Config = {
         "4xl": "2rem",
       },
       boxShadow: {
-        subtle: "0 2px 12px -2px rgba(7, 86, 56, 0.05), 0 1px 4px -1px rgba(7, 86, 56, 0.03)",
-        card: "0 4px 24px -4px rgba(7, 86, 56, 0.08), 0 1px 6px -1px rgba(0, 0, 0, 0.03)",
-        elevated: "0 12px 36px -6px rgba(7, 86, 56, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04)",
+        subtle: "0 2px 12px -2px rgba(87, 48, 17, 0.05), 0 1px 4px -1px rgba(87, 48, 17, 0.03)",
+        card: "0 4px 24px -4px rgba(87, 48, 17, 0.08), 0 1px 6px -1px rgba(0, 0, 0, 0.03)",
+        elevated: "0 12px 36px -6px rgba(87, 48, 17, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04)",
       },
       maxWidth: {
         site: "1280px",

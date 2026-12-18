@@ -1,0 +1,31 @@
+# Glory Speciality Dental Care
+
+> Specialist-led multidisciplinary dental clinic located at Saas Plaza, near Rammus Supermarket, Pullanivila, Karyavattom, Thiruvananthapuram, Kerala 695581, India.
+
+## Clinic Details
+- **Address**: Saas Plaza, near Rammus Supermarket, Pullanivila, Karyavattom, Thiruvananthapuram, Kerala 695581, India
+- **Google Maps**: https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw
+- **Phone / WhatsApp**: +91 98765 43210
+- **Email**: care@glorydental.com
+- **Hours**: Strictly By Appointment Only — Mon–Sat 9:00 AM–8:00 PM; Sun 10:00 AM–2:00 PM
+- **Service Areas**: Karyavattom, Pullanivila, Kazhakootam, Technopark, Sreekaryam, Ulloor, Pattom, Thiruvananthapuram, Kerala
+
+## Specialist Consultants
+- [Dr. Jithu Joseph, MDS](https://glorydental.com/specialists/dr-jithu-joseph): Consultant Endodontist (MDS – Conservative Dentistry & Endodontics, 13+ years experience, Consultant at KIMS, Trivandrum).
+- [Dr. Augustine, MDS](https://glorydental.com/specialists/dr-augustine): Consultant Prosthodontist & Full Mouth Rehabilitation Specialist (15+ years experience, associated with KIMS Hospital, Trivandrum).
+- [Dr. Madav Chandran, MDS](https://glorydental.com/specialists/dr-madav-chandran): Consultant Orthodontist & Certified Invisalign® Provider (MDS – Orthodontics, 14+ years experience, Associate Professor at Pushpagiri Dental College).
+- [Dr. Dixit Raj, MDS](https://glorydental.com/specialists/dr-dixit-raj): Consultant Periodontist, Laser Dentistry & Implantology Specialist (MDS – Periodontics, 13+ years experience, Consultant at KIMS, Trivandrum).
+
+## Core Clinical Pages
+- [Home](https://glorydental.com/): Clinic overview, 3-step smile assessment, before-and-after cases, and appointment booking.
+- [About Us](https://glorydental.com/about): Clinical philosophy, certifications (ISO 9001:2015, DCI, IDA, Invisalign®), and patient-centered approach.
+- [Clinical Services](https://glorydental.com/services): 10 dental disciplines including Preventive Dentistry, Root Canal Therapy, Paediatric Dentistry, Interceptive & Myofunctional Therapy, Orthodontics & Invisalign®, Cosmetic Dentistry, Dental Implants & Lasers, Periodontal Care, Minor Oral Surgery, and Sports Dentistry.
+- [Advanced Technology & Safety](https://glorydental.com/technology): 3D Digital Intraoral Scanning and Class B Autoclave hospital-grade sterilization protocols.
+- [Pricing & Cost Estimator](https://glorydental.com/pricing): Transparent indicative procedure fees, specialist treatment packages, and interactive cost estimator.
+- [Before & After Gallery](https://glorydental.com/before-and-after): Authentic clinical case comparisons.
+- [Free Smile Assessment](https://glorydental.com/smile-assessment): 3-step interactive assessment matching patients with the right specialist.
+- [Contact & Directions](https://glorydental.com/contact): Appointment requests, clinic map, and direct contact.
+
+## Extended Reference
+- [Full Machine-Readable Clinical Summary](https://glorydental.com/llms-full.txt)
+- [XML Sitemap](https://glorydental.com/sitemap.xml)

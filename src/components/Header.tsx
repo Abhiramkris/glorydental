@@ -41,6 +41,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/services', hasDropdown: true },
+    { label: 'Pricing', href: '/pricing' },
     { label: 'Technology', href: '/technology' },
     { label: 'Specialists', href: '/specialists' },
     { label: 'Gallery', href: '/before-and-after' },
@@ -50,7 +51,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
   return (
     <header 
       className={`sticky top-0 z-40 transition-all duration-200 bg-white ${
-        isScrolled ? 'shadow-subtle border-b border-[#E5EAE5]' : ''
+        isScrolled ? 'shadow-subtle border-b border-[#EAE2DB]' : ''
       }`}
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -84,8 +85,8 @@ export default function Header({ onOpenBooking }: HeaderProps) {
                       href={link.href}
                       className={`flex items-center gap-1 font-medium transition-colors py-1 ${
                         isActive
-                          ? 'text-[#06452F] font-bold'
-                          : 'text-[#343A36] hover:text-[#075638]'
+                          ? 'text-[#573011] font-bold'
+                          : 'text-[#343A36] hover:text-[#573011]'
                       }`}
                     >
                       <span>{link.label}</span>
@@ -94,12 +95,12 @@ export default function Header({ onOpenBooking }: HeaderProps) {
 
                     {/* Services Dropdown */}
                     {isServicesDropdownOpen && (
-                      <div className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-elevated border border-[#E5EAE5] p-3 animate-in fade-in slide-in-from-top-2 duration-150">
-                        <div className="px-3 py-1.5 border-b border-[#E5EAE5] mb-1.5 flex items-center justify-between">
+                      <div className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-elevated border border-[#EAE2DB] p-3 animate-in fade-in slide-in-from-top-2 duration-150">
+                        <div className="px-3 py-1.5 border-b border-[#EAE2DB] mb-1.5 flex items-center justify-between">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-[#747B76]">
                             Clinical Treatments
                           </span>
-                          <a href="/services" className="text-xs font-semibold text-[#075638] hover:underline">
+                          <a href="/services" className="text-xs font-semibold text-[#573011] hover:underline">
                             All 10 Disciplines →
                           </a>
                         </div>
@@ -110,7 +111,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
                               href={`/services/${s.slug}`}
                               className="block p-2 rounded-xl hover:bg-[#F8F8F5] transition-colors"
                             >
-                              <span className="text-xs font-bold text-[#06452F] block">
+                              <span className="text-xs font-bold text-[#573011] block">
                                 {s.title}
                               </span>
                               <span className="text-[11px] text-[#747B76] line-clamp-1">
@@ -131,14 +132,14 @@ export default function Header({ onOpenBooking }: HeaderProps) {
                   href={link.href}
                   className={`relative py-1 font-medium transition-colors ${
                     isActive
-                      ? 'text-[#06452F] font-bold'
-                      : 'text-[#343A36] hover:text-[#075638]'
+                      ? 'text-[#573011] font-bold'
+                      : 'text-[#343A36] hover:text-[#573011]'
                   }`}
                 >
                   {link.label}
                   {/* Underline for active state matching reference screenshot */}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#06452F] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#573011] rounded-full" />
                   )}
                 </a>
               );
@@ -150,7 +151,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
             <button
               type="button"
               onClick={onOpenBooking}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#06452F] hover:bg-[#075638] text-white text-[13.5px] font-semibold shadow-subtle hover:shadow transition-all"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-[13.5px] font-semibold shadow-subtle hover:shadow transition-all"
             >
               {/* Calendar outline icon with grid dots matching screenshot */}
               <svg 
@@ -182,7 +183,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
             <button
               type="button"
               onClick={onOpenBooking}
-              className="px-4 py-2 rounded-full bg-[#06452F] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-full bg-[#573011] text-white text-xs font-semibold"
             >
               Book
             </button>
@@ -200,7 +201,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5EAE5] px-4 py-4 space-y-2">
+        <div className="lg:hidden bg-white border-b border-[#EAE2DB] px-4 py-4 space-y-2">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -210,14 +211,14 @@ export default function Header({ onOpenBooking }: HeaderProps) {
               {link.label}
             </a>
           ))}
-          <div className="pt-2 border-t border-[#E5EAE5]">
+          <div className="pt-2 border-t border-[#EAE2DB]">
             <button
               type="button"
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 if (onOpenBooking) onOpenBooking();
               }}
-              className="w-full py-2.5 rounded-full bg-[#06452F] text-white text-xs font-semibold"
+              className="w-full py-2.5 rounded-full bg-[#573011] text-white text-xs font-semibold"
             >
               Book Appointment
             </button>

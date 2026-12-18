@@ -26,8 +26,8 @@ export default function TestimonialsPage() {
       {/* Video Testimonials Section */}
       <div className="space-y-6">
         <div className="flex items-center gap-2">
-          <Play className="w-5 h-5 text-[#075638]" />
-          <h3 className="font-heading text-xl font-bold text-[#06452F]">
+          <Play className="w-5 h-5 text-[#573011]" />
+          <h3 className="font-heading text-xl font-bold text-[#573011]">
             Video Patient Documentaries ({videoTestimonials.length} Stories)
           </h3>
         </div>
@@ -36,11 +36,11 @@ export default function TestimonialsPage() {
           {videoTestimonials.map((video) => (
             <div
               key={video.id}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle overflow-hidden flex flex-col justify-between group hover:shadow-card transition-shadow"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between group hover:shadow-card transition-shadow"
             >
               <div
                 onClick={() => setActiveVideo(video)}
-                className="aspect-video relative overflow-hidden bg-[#06452F] cursor-pointer"
+                className="aspect-video relative overflow-hidden bg-[#573011] cursor-pointer"
               >
                 <img
                   src={video.thumbnailUrl}
@@ -48,8 +48,8 @@ export default function TestimonialsPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-white/90 text-[#075638] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <Play className="w-6 h-6 fill-[#075638] translate-x-0.5" />
+                  <div className="w-14 h-14 rounded-full bg-white/90 text-[#573011] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <Play className="w-6 h-6 fill-[#573011] translate-x-0.5" />
                   </div>
                 </div>
                 <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-semibold">
@@ -59,7 +59,7 @@ export default function TestimonialsPage() {
 
               <div className="p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-[#075638] bg-[#E7F0E9] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full">
                     {video.treatment}
                   </span>
                   <div className="flex text-amber-500">
@@ -73,15 +73,15 @@ export default function TestimonialsPage() {
                   "{video.quoteSnippet}"
                 </p>
 
-                <div className="pt-3 border-t border-[#E5EAE5] flex items-center justify-between text-xs">
+                <div className="pt-3 border-t border-[#EAE2DB] flex items-center justify-between text-xs">
                   <div>
-                    <span className="font-bold text-[#06452F] block">{video.patientName}</span>
+                    <span className="font-bold text-[#573011] block">{video.patientName}</span>
                     <span className="text-[11px] text-[#747B76]">Consultant: {video.doctorInCharge}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="text-[#075638] font-semibold hover:underline"
+                    className="text-[#573011] font-semibold hover:underline"
                   >
                     Watch Story →
                   </button>
@@ -93,10 +93,10 @@ export default function TestimonialsPage() {
       </div>
 
       {/* Verified Written Reviews Section */}
-      <div className="space-y-6 pt-6 border-t border-[#E5EAE5]">
+      <div className="space-y-6 pt-6 border-t border-[#EAE2DB]">
         <div className="flex items-center gap-2">
-          <Quote className="w-5 h-5 text-[#075638]" />
-          <h3 className="font-heading text-xl font-bold text-[#06452F]">
+          <Quote className="w-5 h-5 text-[#573011]" />
+          <h3 className="font-heading text-xl font-bold text-[#573011]">
             Verified Written Reviews
           </h3>
         </div>
@@ -105,7 +105,7 @@ export default function TestimonialsPage() {
           {textTestimonials.map((review) => (
             <div
               key={review.id}
-              className="p-6 rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle space-y-4 flex flex-col justify-between"
+              className="p-6 rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -114,7 +114,7 @@ export default function TestimonialsPage() {
                       <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full">
                     <ShieldCheck className="w-3 h-3" />
                     Verified
                   </span>
@@ -125,8 +125,8 @@ export default function TestimonialsPage() {
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E5EAE5] text-xs">
-                <span className="font-bold text-[#06452F] block">{review.patientName}</span>
+              <div className="pt-3 border-t border-[#EAE2DB] text-xs">
+                <span className="font-bold text-[#573011] block">{review.patientName}</span>
                 <div className="flex items-center justify-between text-[#747B76] text-[11px] mt-0.5">
                   <span>{review.treatment}</span>
                   <span>{review.location}</span>
@@ -138,18 +138,18 @@ export default function TestimonialsPage() {
       </div>
 
       {/* Bottom CTA */}
-      <div className="rounded-3xl bg-[#06452F] text-white p-8 sm:p-12 text-center space-y-4">
+      <div className="rounded-3xl bg-[#573011] text-white p-8 sm:p-12 text-center space-y-4">
         <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
           Ready to Write Your Own Smile Story?
         </h3>
-        <p className="text-xs sm:text-sm text-[#E7F0E9]/80 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F5EDE6]/80 max-w-xl mx-auto leading-relaxed">
           Join thousands of patients who have restored their confidence and oral vitality through anxiety-free specialist dental care.
         </p>
         <div className="pt-2">
           <button
             type="button"
             onClick={() => openBooking()}
-            className="px-8 py-3.5 rounded-full bg-white text-[#06452F] hover:bg-[#E7F0E9] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
+            className="px-8 py-3.5 rounded-full bg-white text-[#573011] hover:bg-[#F5EDE6] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
           >
             Book a Free Consultation
           </button>

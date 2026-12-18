@@ -10,7 +10,7 @@ export default function TermsConditionsPage() {
       {/* Back Link */}
       <a
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#075638] hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#573011] hover:underline"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>Return to Homepage</span>
@@ -18,10 +18,10 @@ export default function TermsConditionsPage() {
 
       {/* Header */}
       <div className="space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#075638] bg-[#E7F0E9] px-3 py-1 rounded-full inline-block">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#573011] bg-[#F5EDE6] px-3 py-1 rounded-full inline-block">
           Clinical Governance & Practice Policies
         </span>
-        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#06452F]">
+        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#573011]">
           Terms of Service & Clinical Care Disclosures
         </h1>
         <p className="text-xs text-[#747B76]">
@@ -30,10 +30,10 @@ export default function TermsConditionsPage() {
       </div>
 
       {/* Content */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card p-8 sm:p-12 space-y-8 text-xs sm:text-sm text-[#343A36] leading-relaxed">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-8 sm:p-12 space-y-8 text-xs sm:text-sm text-[#343A36] leading-relaxed">
         
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             1. Nature of Online Tools & Assessments
           </h2>
           <p>
@@ -42,7 +42,7 @@ export default function TermsConditionsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             2. Appointment Scheduling & Cancellation Policy
           </h2>
           <p>
@@ -55,7 +55,7 @@ export default function TermsConditionsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             3. Treatment Estimates & Transparent Billing
           </h2>
           <p>
@@ -64,7 +64,7 @@ export default function TermsConditionsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             4. Biological Variability & Clinical Warranties
           </h2>
           <p>
@@ -73,7 +73,7 @@ export default function TermsConditionsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             5. Payment Terms & EMI Financing
           </h2>
           <p>
@@ -82,11 +82,11 @@ export default function TermsConditionsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             6. Governing Jurisdiction
           </h2>
           <p>
-            These terms are governed by the laws of India and the jurisdiction of courts in Bangalore, Karnataka. For inquiries regarding clinic governance or policies, contact: <strong>care@glorydental.com</strong>.
+            These terms are governed by the laws of India and the jurisdiction of courts in Thiruvananthapuram, Kerala. For inquiries regarding clinic governance or policies, contact: <strong>care@glorydental.com</strong>.
           </p>
         </section>
 

@@ -23,7 +23,7 @@ export default function GuideDownloadModal({ isOpen, onClose }: GuideDownloadMod
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl border border-[#E5EAE5] shadow-elevated p-6 sm:p-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg bg-white rounded-3xl border border-[#EAE2DB] shadow-elevated p-6 sm:p-8 animate-in zoom-in-95 duration-200">
         
         {/* Close Button */}
         <button
@@ -36,12 +36,12 @@ export default function GuideDownloadModal({ isOpen, onClose }: GuideDownloadMod
 
         {!isDownloaded ? (
           <div>
-            <div className="flex items-center gap-2.5 text-[#075638] mb-3">
+            <div className="flex items-center gap-2.5 text-[#573011] mb-3">
               <BookOpen className="w-5 h-5" />
               <span className="text-xs font-bold uppercase tracking-wider">Free Clinical Guide</span>
             </div>
 
-            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#06452F] leading-snug mb-3">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#573011] leading-snug mb-3">
               10 Things Every Parent Should Know About Their Child’s Dental Health
             </h3>
 
@@ -51,7 +51,7 @@ export default function GuideDownloadModal({ isOpen, onClose }: GuideDownloadMod
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                <label className="block text-xs font-semibold text-[#573011] mb-1">
                   Parent / Guardian Name *
                 </label>
                 <div className="relative">
@@ -62,13 +62,13 @@ export default function GuideDownloadModal({ isOpen, onClose }: GuideDownloadMod
                     placeholder="e.g. Shalini Nair"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E5EAE5] text-sm focus:outline-none focus:border-[#075638]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE2DB] text-sm focus:outline-none focus:border-[#573011]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                <label className="block text-xs font-semibold text-[#573011] mb-1">
                   Email Address (To Receive PDF) *
                 </label>
                 <div className="relative">
@@ -79,29 +79,29 @@ export default function GuideDownloadModal({ isOpen, onClose }: GuideDownloadMod
                     placeholder="shalini@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E5EAE5] text-sm focus:outline-none focus:border-[#075638]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE2DB] text-sm focus:outline-none focus:border-[#573011]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-subtle transition-all"
+                className="w-full py-3 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-subtle transition-all"
               >
                 <Download className="w-4 h-4" />
                 <span>Instant Free PDF Download</span>
               </button>
 
               <p className="text-[11px] text-[#747B76] text-center flex items-center justify-center gap-1.5 pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#573011]" />
                 Zero spam. Instant direct download link sent to your inbox.
               </p>
             </form>
           </div>
         ) : (
           <div className="text-center py-6 space-y-4">
-            <CheckCircle2 className="w-12 h-12 text-[#075638] mx-auto" />
-            <h4 className="font-heading text-xl font-bold text-[#06452F]">
+            <CheckCircle2 className="w-12 h-12 text-[#573011] mx-auto" />
+            <h4 className="font-heading text-xl font-bold text-[#573011]">
               Your Guide is Ready!
             </h4>
             <p className="text-xs sm:text-sm text-[#747B76] max-w-sm mx-auto">
@@ -110,14 +110,14 @@ export default function GuideDownloadModal({ isOpen, onClose }: GuideDownloadMod
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
               <a
                 href="/blog/10-things-every-parent-should-know-child-dental-health"
-                className="flex-1 py-2.5 rounded-full bg-[#075638] text-white text-xs font-semibold text-center"
+                className="flex-1 py-2.5 rounded-full bg-[#573011] text-white text-xs font-semibold text-center"
               >
                 Read Online Now
               </a>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 py-2.5 rounded-full border border-[#E5EAE5] text-xs font-semibold text-[#747B76]"
+                className="flex-1 py-2.5 rounded-full border border-[#EAE2DB] text-xs font-semibold text-[#747B76]"
               >
                 Close Window
               </button>

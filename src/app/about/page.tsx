@@ -17,6 +17,9 @@ import {
   Cpu
 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
+import ClinicVideoPlayer from '@/components/ClinicVideoPlayer';
+import MasonryGallery from '@/components/MasonryGallery';
+import { interiorAndTeamPhotos } from '@/data/gallery';
 import { useBooking } from '@/components/AppShell';
 
 export default function AboutPage() {
@@ -76,11 +79,11 @@ export default function AboutPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
         <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-[#343A36] leading-relaxed">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#075638] block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#573011] block">
             Our Purpose & Philosophy
           </span>
 
-          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#06452F] leading-snug">
+          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#573011] leading-snug">
             At Glory Speciality Dental Care, we believe that a healthy smile is an essential part of a healthy and confident life.
           </h2>
 
@@ -96,7 +99,7 @@ export default function AboutPage() {
             <button
               type="button"
               onClick={() => openBooking()}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#06452F] hover:bg-[#075638] text-white text-sm font-semibold transition-all shadow-subtle group"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-sm font-semibold transition-all shadow-subtle group"
             >
               <span>Book a Consultation</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -105,11 +108,14 @@ export default function AboutPage() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-3xl overflow-hidden border-2 border-[#075638] shadow-card aspect-[4/3] bg-[#E7F0E9]">
-            <img
-              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
-              alt="Glory Speciality Dental Care contemporary clinical operatory"
-              className="w-full h-full object-cover"
+          <div className="max-w-[320px] sm:max-w-[350px] mx-auto">
+            <ClinicVideoPlayer
+              src="/videos/glory-inauguration.mp4"
+              poster="/videos/glory-inauguration-poster.jpg"
+              title="Glory Dental Inauguration"
+              subtitle="Highlights from the opening of Glory Speciality Dental Care, Karyavattom."
+              badge="Our Story"
+              aspectClass="aspect-[9/16]"
             />
           </div>
         </div>
@@ -117,12 +123,12 @@ export default function AboutPage() {
       </div>
 
       {/* Comprehensive Dental Care Under One Roof */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card p-8 sm:p-12 space-y-8">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-8 sm:p-12 space-y-8">
         <div className="max-w-3xl space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#075638] block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#573011] block">
             Integrated Clinical Services
           </span>
-          <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#06452F]">
+          <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#573011]">
             Comprehensive Dental Care Under One Roof
           </h3>
           <p className="text-sm sm:text-base text-[#343A36] leading-relaxed">
@@ -131,8 +137,8 @@ export default function AboutPage() {
         </div>
 
         {/* Highlight Quote Box */}
-        <div className="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-[#E7F0E9] via-[#F0F5F1] to-[#E7F0E9] border border-[#267653]/20">
-          <p className="font-heading text-base sm:text-xl font-bold text-[#06452F] leading-relaxed italic text-center">
+        <div className="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-[#F5EDE6] via-[#FAF5F0] to-[#F5EDE6] border border-[#7A4820]/20">
+          <p className="font-heading text-base sm:text-xl font-bold text-[#573011] leading-relaxed italic text-center">
             &ldquo;For us, dentistry is not simply about treating teeth—it is about understanding each patient’s individual needs and creating a treatment experience built on trust, transparency, comfort, and excellence.&rdquo;
           </p>
         </div>
@@ -150,12 +156,12 @@ export default function AboutPage() {
           {whyChoosePoints.map((point, i) => (
             <div
               key={i}
-              className="p-6 rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle space-y-3.5 hover:border-[#075638] hover:shadow-card transition-all"
+              className="p-6 rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle space-y-3.5 hover:border-[#573011] hover:shadow-card transition-all"
             >
-              <div className="w-11 h-11 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center">
                 <point.icon className="w-5 h-5" />
               </div>
-              <h4 className="font-heading text-base font-bold text-[#06452F]">
+              <h4 className="font-heading text-base font-bold text-[#573011]">
                 {point.title}
               </h4>
               <p className="text-xs sm:text-sm text-[#747B76] leading-relaxed">
@@ -165,7 +171,7 @@ export default function AboutPage() {
           ))}
 
           {/* 7th pillar / summary card spanning on larger displays */}
-          <div className="p-6 rounded-3xl bg-gradient-to-br from-[#06452F] to-[#075638] text-white shadow-card flex flex-col justify-between md:col-span-2 lg:col-span-2 space-y-4">
+          <div className="p-6 rounded-3xl bg-gradient-to-br from-[#573011] to-[#573011] text-white shadow-card flex flex-col justify-between md:col-span-2 lg:col-span-2 space-y-4">
             <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[#A7F3D0]">
                 Our Continuous Pledge
@@ -177,7 +183,7 @@ export default function AboutPage() {
                 We are committed to making quality dental care accessible, comfortable, and reassuring—while helping our patients achieve and maintain a healthy, beautiful smile for years to come.
               </p>
             </div>
-            <p className="text-xs font-bold text-[#E7F0E9] tracking-wide pt-2 border-t border-white/20">
+            <p className="text-xs font-bold text-[#F5EDE6] tracking-wide pt-2 border-t border-white/20">
               Glory Speciality Dental Care — Caring for your smile, every step of the way.
             </p>
           </div>
@@ -195,11 +201,11 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           {/* Digital Intraoral Scanning */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 shadow-subtle space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 shadow-subtle space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center">
               <Cpu className="w-6 h-6" />
             </div>
-            <h4 className="font-heading text-lg sm:text-xl font-bold text-[#06452F]">
+            <h4 className="font-heading text-lg sm:text-xl font-bold text-[#573011]">
               Digital Intraoral Scanning
             </h4>
             <p className="text-xs sm:text-sm text-[#747B76] leading-relaxed">
@@ -208,11 +214,11 @@ export default function AboutPage() {
           </div>
 
           {/* Advanced Sterilization & Infection Control */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 shadow-subtle space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 shadow-subtle space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h4 className="font-heading text-lg sm:text-xl font-bold text-[#06452F]">
+            <h4 className="font-heading text-lg sm:text-xl font-bold text-[#573011]">
               Advanced Sterilization & Infection Control
             </h4>
             <p className="text-xs sm:text-sm text-[#747B76] leading-relaxed">
@@ -221,11 +227,11 @@ export default function AboutPage() {
           </div>
 
           {/* Technology with a Human Touch */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] p-6 sm:p-8 shadow-subtle space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] p-6 sm:p-8 shadow-subtle space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center">
               <HeartHandshake className="w-6 h-6" />
             </div>
-            <h4 className="font-heading text-lg sm:text-xl font-bold text-[#06452F]">
+            <h4 className="font-heading text-lg sm:text-xl font-bold text-[#573011]">
               Technology with a Human Touch
             </h4>
             <p className="text-xs sm:text-sm text-[#747B76] leading-relaxed">
@@ -237,25 +243,23 @@ export default function AboutPage() {
       </div>
 
       {/* Verified Accreditations */}
-      <div className="rounded-3xl bg-[#E7F0E9]/60 border border-[#267653]/15 p-8 sm:p-12 space-y-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#075638] block text-center">
+      <div className="rounded-3xl bg-[#F5EDE6]/60 border border-[#7A4820]/15 p-8 sm:p-12 space-y-6">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#573011] block text-center">
           Recognised & Certified Standards
         </span>
-        <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#06452F] text-center">
+        <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#573011] text-center">
           Our Certifications & Clinical Affiliations
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center justify-items-center text-center pt-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch justify-items-center text-center pt-2">
           {[
-            'ISO 9001:2015 Quality Management',
-            'Dental Council of India (DCI)',
-            'Indian Dental Association (IDA)',
-            'Indian Endodontic Society (IES)',
-            'Indian Society of Periodontology',
-            'Certified Invisalign Provider',
+            { name: 'ISO 9001:2015 Quality Management', img: '/images/certs/iso-9001.svg' },
+            { name: 'Dental Council of India (DCI)', img: '/images/certs/dci.png' },
+            { name: 'Indian Dental Association (IDA)', img: '/images/certs/ida.png' },
+            { name: 'Certified Invisalign® Provider', img: '/images/certs/invisalign.svg' },
           ].map((cert, i) => (
-            <div key={i} className="p-4 rounded-2xl bg-white border border-[#E5EAE5] shadow-subtle w-full text-xs font-semibold text-[#06452F]">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 mx-auto mb-1.5" />
-              <span>{cert}</span>
+            <div key={i} className="p-5 rounded-2xl bg-white border border-[#EAE2DB] shadow-subtle w-full text-xs font-semibold text-[#573011] flex flex-col items-center justify-center gap-2.5">
+              <img src={cert.img} alt={cert.name} className="h-12 w-auto object-contain" />
+              <span>{cert.name}</span>
             </div>
           ))}
         </div>
@@ -264,49 +268,32 @@ export default function AboutPage() {
       {/* Facility Gallery */}
       <div className="space-y-6">
         <SectionHeading
-          badge="Tour Our Centre"
           title="Modern Experience Centre & Operating Suites"
-          subtitle="Engineered with hospital-grade clean air standards, acoustic noise reduction, and sterile instrument zoning."
+          subtitle="Explore our real clinical operatories, Glory's Play Villa, NewTom 3D imaging suite, Class B sterilization room, and our team."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
-          <div className="rounded-3xl overflow-hidden aspect-[4/3] bg-[#E7F0E9] border border-[#E5EAE5]">
-            <img
-              src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80"
-              alt="Waiting Lounge at Glory Dental"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="rounded-3xl overflow-hidden aspect-[4/3] bg-[#E7F0E9] border border-[#E5EAE5]">
-            <img
-              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80"
-              alt="Microscopic Operatory"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="rounded-3xl overflow-hidden aspect-[4/3] bg-[#E7F0E9] border border-[#E5EAE5]">
-            <img
-              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
-              alt="Sterilization Wing"
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <div className="pt-4">
+          <MasonryGallery
+            photos={interiorAndTeamPhotos}
+            showFilters={true}
+            collapsedHeightClass="max-h-[560px] sm:max-h-[640px]"
+          />
         </div>
       </div>
 
       {/* Bottom CTA */}
-      <div className="rounded-3xl bg-[#06452F] text-white p-8 sm:p-12 text-center space-y-4">
+      <div className="rounded-3xl bg-[#573011] text-white p-8 sm:p-12 text-center space-y-4">
         <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
           Experience the Difference in Person
         </h3>
-        <p className="text-xs sm:text-sm text-[#E7F0E9]/80 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F5EDE6]/80 max-w-xl mx-auto leading-relaxed">
           Step into our clinic. Feel the care, see the technology, and experience the comfort of a Glory Speciality Dental Care visit firsthand.
         </p>
         <div className="pt-2">
           <button
             type="button"
             onClick={() => openBooking()}
-            className="px-8 py-3.5 rounded-full bg-white text-[#06452F] hover:bg-[#E7F0E9] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
+            className="px-8 py-3.5 rounded-full bg-white text-[#573011] hover:bg-[#F5EDE6] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
           >
             Book a Visit to Our Clinic
           </button>

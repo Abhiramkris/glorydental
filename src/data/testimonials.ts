@@ -83,7 +83,7 @@ export const textTestimonials: TextTestimonial[] = [
   {
     id: 'text-1',
     patientName: 'Sunita Radhakrishnan',
-    location: 'Bangalore / Koramangala',
+    location: 'Thiruvananthapuram / Karyavattom',
     treatment: 'Microscope Root Canal & Ceramic Onlay',
     rating: 5,
     review: 'Dr. Jithu Joseph is an absolute master of his craft. The clinic is equipped with the kind of magnification microscopes and hospital-level sterilization you only read about in European centers. Completely painless and transparent billing.',
@@ -93,37 +93,37 @@ export const textTestimonials: TextTestimonial[] = [
   {
     id: 'text-2',
     patientName: 'Rohan Mehra',
-    location: 'Bangalore / Indiranagar',
+    location: 'Thiruvananthapuram / Kazhakootam',
     treatment: 'Invisalign Comprehensive',
     rating: 5,
-    review: 'Transformed my crowded smile in just 10 months. Dr. Sneha is meticulous about dental biomechanics and facial harmony. The clinic staff is courteous, appointments start strictly on time, and there are zero hidden charges.',
+    review: 'Transformed my crowded smile in just 10 months. Dr. Madav Chandran is meticulous about dental biomechanics and facial harmony. The clinic staff is courteous, appointments start strictly on time, and there are zero hidden charges.',
     date: 'September 2026',
     verified: true
   },
   {
     id: 'text-3',
     patientName: 'Deepa Srinivas',
-    location: 'Bangalore / HSR Layout',
+    location: 'Thiruvananthapuram / Sreekaryam',
     treatment: 'Paediatric Preventive Care & Sealants',
     rating: 5,
-    review: 'Dr. Ananya is a magician with children! My 5-year-old daughter was previously traumatized by another clinic. Dr. Ananya spent 20 minutes just playing and showing her the water spray before doing anything. Now my daughter proudly brushes twice daily.',
+    review: 'The specialist team is wonderful with children! My 5-year-old daughter was previously anxious at another clinic, but here they spent time calmly showing her everything before doing anything. Now my daughter proudly brushes twice daily.',
     date: 'August 2026',
     verified: true
   },
   {
     id: 'text-4',
     patientName: 'Capt. Vivek Joshi',
-    location: 'Bangalore / Whitefield',
+    location: 'Thiruvananthapuram / Pattom',
     treatment: 'Guided Dental Implant Placement',
     rating: 5,
-    review: 'Dr. Vikramaditya Rao placed an immediate implant with bone graft. Zero swelling, zero post-op pain, and the temporary tooth looked so natural my wife could not tell which tooth was replaced. Exceptional surgical precision.',
+    review: 'Dr. Dixit Raj placed an immediate implant with exceptional care. Zero swelling, zero post-op pain, and the crown looked so natural my wife could not tell which tooth was replaced. Exceptional surgical precision.',
     date: 'November 2026',
     verified: true
   },
   {
     id: 'text-5',
     patientName: 'Ananya Pillai',
-    location: 'Bangalore / Jayanagar',
+    location: 'Thiruvananthapuram / Ulloor',
     treatment: 'Swiss EMS Guided Biofilm Therapy',
     rating: 5,
     review: 'I have severe dental hypersensitivity and usually dread routine cleanings. The warm water AirFlow technology at Glory Dental changed everything. Warm, soothing, completely pain-free, and my teeth felt like silk afterwards.',

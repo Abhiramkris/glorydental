@@ -1,0 +1,32 @@
+# Glory Speciality Dental Care — Full Clinical & GEO Reference
+
+## Identity & Location
+- **Name**: Glory Speciality Dental Care
+- **Location**: Saas Plaza, near Rammus Supermarket, Pullanivila, Karyavattom, Thiruvananthapuram, Kerala 695581, India
+- **Map URL**: https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw
+- **Website**: https://glorydental.com
+- **Telephone / WhatsApp**: +91 98765 43210
+- **Email**: care@glorydental.com
+- **Appointment Policy**: Strictly By Appointment Only (Monday–Saturday: 9:00 AM–8:00 PM; Sunday: 10:00 AM–2:00 PM).
+
+## Multidisciplinary Specialist Team
+1. **Dr. Jithu Joseph, MDS** — Consultant Endodontist (MDS – Conservative Dentistry & Endodontics). Over 13 years of clinical experience; Consultant Endodontist at KIMS, Trivandrum. Focuses on precision, advanced endodontic techniques, preservation of natural teeth, and comfortable root canal and re-root canal care.
+2. **Dr. Augustine, MDS** — Consultant Prosthodontist & Full Mouth Rehabilitation Specialist. Over 15 years of clinical experience; associated with KIMS Hospital, Trivandrum. Specialises in Complete Dentures, Full Mouth Rehabilitation, crowns, bridges, and aesthetic restorations.
+3. **Dr. Madav Chandran, MDS** — Consultant Orthodontist & Certified Invisalign® Provider (MDS – Orthodontics). Over 14 years of clinical experience across Kerala, the Maldives, and the UAE; Associate Professor at Pushpagiri Dental College. Specialises in comprehensive orthodontics, clear aligners (Invisalign®), aesthetic braces, and adult orthodontics.
+4. **Dr. Dixit Raj, MDS** — Consultant Periodontist, Laser Dentistry & Implantology Specialist (MDS – Periodontics). Over 13 years of clinical experience; Consultant at KIMS, Trivandrum. Specialises in advanced periodontal therapy, laser-assisted gum treatments, professional deep cleaning, periodontal surgery, and dental implant placement.
+
+## Treatments & Disciplines
+1. **Preventive & General Dentistry** (`/services/preventive-general-dentistry`): Routine check-ups, comprehensive oral exams, digital dental X-rays, professional scaling & polishing, EMS Guided Biofilm Therapy (GBT) Airflow System, oral cancer screening.
+2. **Root Canal & Conservative Dentistry** (`/services/root-canal-conservative-dentistry`): Advanced root canal & re-root canal treatments, composite & biomimetic restorations, dental inlays & onlays, crowns & bridges.
+3. **Paediatric & Preventive Dentistry** (`/services/paediatric-preventive-dentistry`): Child-friendly preventive dental care, early diagnosis, and management of childhood dental problems.
+4. **Interceptive & Myofunctional Therapy** (`/services/interceptive-myofunctional-therapy`): Early orthodontic intervention, myofunctional therapy, biofunctional interceptive therapy, habit correction, growth assessment.
+5. **Orthodontics** (`/services/orthodontics-braces-aligners`): Straight-wire orthodontics, conventional & aesthetic braces, adult orthodontics, lingual orthodontics, Invisalign® and clear aligner treatments.
+6. **Cosmetic & Aesthetic Dentistry** (`/services/cosmetic-aesthetic-dentistry`): Smile designing, professional teeth whitening, dental veneers & laminates, biomimetic aesthetic restorations, teeth jewellery.
+7. **Dental Implants & Laser Dentistry** (`/services/dental-implants-laser-dentistry`): Dental implants, laser-assisted dental procedures, laser periodontal therapy, soft-tissue procedures, laser-assisted deep cleaning.
+8. **Periodontal & Gum Care** (`/services/periodontal-gum-care`): Gum evaluation, deep cleaning, EMS GBT, laser periodontal treatment, periodontal flap surgery.
+9. **Oral & Minor Surgical Procedures** (`/services/oral-minor-surgical-procedures`): Dental extractions, surgical removal of impacted teeth, frenectomy, mucocele removal, apicoectomy.
+10. **Sports Dentistry** (`/services/sports-dentistry`): Oral health assessment, prevention, and custom mouthguards for athletes.
+
+## Technology & Sterilization Standards (`/technology`)
+- **Digital Intraoral Scanning**: Accurate 3D digital impressions for restorative dentistry, crowns, and clear aligners without conventional impression putty.
+- **Advanced Sterilization & Infection Control**: Class B autoclave fractionated vacuum sterilization of all reusable instruments, sealed sterile pouches, and strict hygiene protocols.

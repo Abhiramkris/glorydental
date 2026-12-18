@@ -51,9 +51,9 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         
         {/* Left Column: Book a Private Consultation Form */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E5EAE5] shadow-card p-6 sm:p-10 space-y-6">
+        <div className="lg:col-span-7 bg-white rounded-3xl border border-[#EAE2DB] shadow-card p-6 sm:p-10 space-y-6">
           <div className="space-y-1">
-            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#06452F]">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#573011]">
               Book a Private Consultation
             </h3>
             <p className="text-xs sm:text-sm text-[#747B76]">
@@ -64,7 +64,7 @@ export default function ContactPage() {
           {!isSubmitted ? (
             <form onSubmit={handleSubmit} className="space-y-4 pt-2">
               <div>
-                <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                <label className="block text-xs font-semibold text-[#573011] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -73,13 +73,13 @@ export default function ContactPage() {
                   placeholder="e.g. Vikramaditya Sen"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                  <label className="block text-xs font-semibold text-[#573011] mb-1">
                     Phone / WhatsApp *
                   </label>
                   <input
@@ -88,12 +88,12 @@ export default function ContactPage() {
                     placeholder="+91 98765 43210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                  <label className="block text-xs font-semibold text-[#573011] mb-1">
                     Email Address *
                   </label>
                   <input
@@ -102,19 +102,19 @@ export default function ContactPage() {
                     placeholder="vikram@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                <label className="block text-xs font-semibold text-[#573011] mb-1">
                   Project Type / Treatment of Interest
                 </label>
                 <select
                   value={treatment}
                   onChange={(e) => setTreatment(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#075638]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm bg-white focus:outline-none focus:border-[#573011]"
                 >
                   {servicesData.map((s) => (
                     <option key={s.slug} value={s.title}>{s.title}</option>
@@ -123,7 +123,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#06452F] mb-1">
+                <label className="block text-xs font-semibold text-[#573011] mb-1">
                   Tell us about your concern or symptoms
                 </label>
                 <textarea
@@ -131,12 +131,12 @@ export default function ContactPage() {
                   placeholder="e.g. Sensitivity to cold water on lower left side, or interested in adult smile makeover..."
                   value={concern}
                   onChange={(e) => setConcern(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E5EAE5] text-xs sm:text-sm focus:outline-none focus:border-[#075638]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#EAE2DB] text-xs sm:text-sm focus:outline-none focus:border-[#573011]"
                 />
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-[#06452F] mb-1.5">
+                <span className="block text-xs font-semibold text-[#573011] mb-1.5">
                   Preferred Contact Method:
                 </span>
                 <div className="flex gap-4">
@@ -147,7 +147,7 @@ export default function ContactPage() {
                         name="method"
                         checked={contactMethod === method}
                         onChange={() => setContactMethod(method)}
-                        className="text-[#075638] focus:ring-[#075638]"
+                        className="text-[#573011] focus:ring-[#573011]"
                       />
                       <span>{method}</span>
                     </label>
@@ -164,20 +164,20 @@ export default function ContactPage() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs sm:text-sm font-bold shadow-subtle transition-all"
+                className="w-full py-3.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs sm:text-sm font-bold shadow-subtle transition-all"
               >
                 Request a Consultation
               </button>
 
               <p className="text-[11px] text-[#747B76] text-center pt-1 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#573011]" />
                 Your contact details are strictly confidential under medical confidentiality laws.
               </p>
             </form>
           ) : (
-            <div className="p-8 rounded-2xl bg-[#E7F0E9] border border-[#267653]/30 text-center space-y-3 animate-in zoom-in-95">
-              <CheckCircle2 className="w-12 h-12 text-[#075638] mx-auto" />
-              <h4 className="font-heading text-xl font-bold text-[#06452F]">
+            <div className="p-8 rounded-2xl bg-[#F5EDE6] border border-[#7A4820]/30 text-center space-y-3 animate-in zoom-in-95">
+              <CheckCircle2 className="w-12 h-12 text-[#573011] mx-auto" />
+              <h4 className="font-heading text-xl font-bold text-[#573011]">
                 Thank You, {name}!
               </h4>
               <p className="text-xs sm:text-sm text-[#343A36]">
@@ -194,64 +194,65 @@ export default function ContactPage() {
         <div className="lg:col-span-5 space-y-6">
           
           {/* Reach Us Directly Card */}
-          <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card p-6 sm:p-8 space-y-5">
-            <h4 className="font-heading text-lg font-bold text-[#06452F]">
+          <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-6 sm:p-8 space-y-5">
+            <h4 className="font-heading text-lg font-bold text-[#573011]">
               Reach Us Directly
             </h4>
 
             <div className="space-y-4 text-xs sm:text-sm text-[#343A36]">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#075638] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#573011] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-[#06452F]">Clinical Address:</strong>
+                  <strong className="block text-[#573011]">Clinical Address:</strong>
                   <address className="not-italic text-[#747B76] leading-relaxed">
                     Glory Speciality Dental Care<br />
-                    #42, 100 Feet Road, 4th Block,<br />
-                    Koramangala, Bangalore, Karnataka 560034, India
+                    Saas Plaza, near Rammus Supermarket,<br />
+                    Pullanivila, Karyavattom,<br />
+                    Thiruvananthapuram, Kerala 695581, India
                   </address>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#075638] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#573011] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-[#06452F]">Telephone:</strong>
-                  <a href="tel:+919876543210" className="text-[#747B76] hover:text-[#075638]">
+                  <strong className="block text-[#573011]">Telephone:</strong>
+                  <a href="tel:+919876543210" className="text-[#747B76] hover:text-[#573011]">
                     +91 98765 43210
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#075638] shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#573011] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-[#06452F]">Email:</strong>
-                  <a href="mailto:care@glorydental.com" className="text-[#747B76] hover:text-[#075638]">
+                  <strong className="block text-[#573011]">Email:</strong>
+                  <a href="mailto:care@glorydental.com" className="text-[#747B76] hover:text-[#573011]">
                     care@glorydental.com
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <MessageSquare className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <MessageSquare className="w-5 h-5 text-[#573011] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-[#06452F]">WhatsApp Concierge:</strong>
+                  <strong className="block text-[#573011]">WhatsApp Concierge:</strong>
                   <a
                     href="https://wa.me/919876543210"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-700 font-semibold hover:underline"
+                    className="text-[#573011] font-semibold hover:underline"
                   >
                     +91 98765 43210 (Direct Chat)
                   </a>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#E5EAE5] flex items-start gap-3">
-                <Clock className="w-5 h-5 text-[#075638] shrink-0 mt-0.5" />
+              <div className="pt-3 border-t border-[#EAE2DB] flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#573011] shrink-0 mt-0.5" />
                 <div className="text-xs">
-                  <strong className="block text-[#06452F]">Operating Hours:</strong>
-                  <span className="text-[#075638] font-bold block">Strictly By Appointment Only</span>
+                  <strong className="block text-[#573011]">Operating Hours:</strong>
+                  <span className="text-[#573011] font-bold block">Strictly By Appointment Only</span>
                   <span className="text-[#747B76]">Monday – Saturday: 9:00 AM – 8:00 PM</span><br />
                   <span className="text-[#747B76]">Sunday: 10:00 AM – 2:00 PM</span>
                 </div>
@@ -260,8 +261,8 @@ export default function ContactPage() {
           </div>
 
           {/* Visit Our Clinic Reassurance */}
-          <div className="rounded-3xl bg-[#E7F0E9] border border-[#267653]/20 p-6 sm:p-8 space-y-3">
-            <h4 className="font-heading text-base font-bold text-[#06452F]">
+          <div className="rounded-3xl bg-[#F5EDE6] border border-[#7A4820]/20 p-6 sm:p-8 space-y-3">
+            <h4 className="font-heading text-base font-bold text-[#573011]">
               Visit Our Experience Centre
             </h4>
             <p className="text-xs sm:text-sm text-[#343A36] leading-relaxed">
@@ -274,30 +275,30 @@ export default function ContactPage() {
       </div>
 
       {/* Embedded Map Section */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card overflow-hidden">
-        <div className="p-6 border-b border-[#E5EAE5] flex items-center justify-between">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card overflow-hidden">
+        <div className="p-6 border-b border-[#EAE2DB] flex items-center justify-between">
           <div>
-            <h4 className="font-heading font-bold text-base text-[#06452F]">
+            <h4 className="font-heading font-bold text-base text-[#573011]">
               Location & Transit Map
             </h4>
             <p className="text-xs text-[#747B76]">
-              Located conveniently on 100 Feet Road in Koramangala with ample dedicated parking.
+              Saas Plaza, near Rammus Supermarket, Pullanivila, Karyavattom, Thiruvananthapuram.
             </p>
           </div>
           <a
-            href="https://maps.google.com/?q=Koramangala+Bangalore"
+            href="https://maps.app.goo.gl/h5v8EJ1pTq7HHLgj9?g_st=aw"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#075638] hover:underline"
+            className="text-xs font-semibold text-[#573011] hover:underline"
           >
             Open in Google Maps →
           </a>
         </div>
-        <div className="w-full h-72 sm:h-96 bg-[#E7F0E9] relative flex items-center justify-center">
+        <div className="w-full h-72 sm:h-96 bg-[#F5EDE6] relative flex items-center justify-center">
           <iframe
-            title="Glory Dental Location Map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5835948924614!2d77.6225!3d12.9345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU2JzA0LjIiTiA3N8KwMzczMS4wIkU!5e0!3m2!1sen!2sin!4v1600000000000"
-            className="w-full h-full border-0 grayscale hover:grayscale-0 transition-all"
+            title="Glory Speciality Dental Care Location Map"
+            src="https://maps.google.com/maps?q=Glory%20Speciality%20Dental%20Care%2C%20Saas%20Plaza%2C%20Karyavattom%2C%20Thiruvananthapuram&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            className="w-full h-full border-0 transition-all"
             loading="lazy"
           />
         </div>

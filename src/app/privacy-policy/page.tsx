@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
       {/* Back Link */}
       <a
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#075638] hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#573011] hover:underline"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>Return to Homepage</span>
@@ -19,10 +19,10 @@ export default function PrivacyPolicyPage() {
 
       {/* Header */}
       <div className="space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#075638] bg-[#E7F0E9] px-3 py-1 rounded-full inline-block">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#573011] bg-[#F5EDE6] px-3 py-1 rounded-full inline-block">
           Clinical Governance & Data Protection
         </span>
-        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#06452F]">
+        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#573011]">
           Patient Privacy Policy & Medical Data Confidentiality
         </h1>
         <p className="text-xs text-[#747B76]">
@@ -31,10 +31,10 @@ export default function PrivacyPolicyPage() {
       </div>
 
       {/* Content */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card p-8 sm:p-12 space-y-8 text-xs sm:text-sm text-[#343A36] leading-relaxed">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card p-8 sm:p-12 space-y-8 text-xs sm:text-sm text-[#343A36] leading-relaxed">
         
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             1. Commitment to Patient Confidentiality
           </h2>
           <p>
@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             2. Information We Collect
           </h2>
           <p>We collect information strictly necessary to deliver personalized dental healthcare, including:</p>
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             3. Purpose of Data Utilization
           </h2>
           <p>Your data is processed exclusively for:</p>
@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             4. Clinical Photography & Informed Consent
           </h2>
           <p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             5. Security & Retention Protocols
           </h2>
           <p>
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-heading text-lg font-bold text-[#06452F]">
+          <h2 className="font-heading text-lg font-bold text-[#573011]">
             6. Patient Rights & Contact
           </h2>
           <p>

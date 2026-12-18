@@ -38,9 +38,9 @@ export default function SmileGalleryPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white rounded-3xl border border-[#E5EAE5] p-6 shadow-subtle space-y-4">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#06452F]">
-          <Filter className="w-4 h-4 text-[#075638]" />
+      <div className="bg-white rounded-3xl border border-[#EAE2DB] p-6 shadow-subtle space-y-4">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#573011]">
+          <Filter className="w-4 h-4 text-[#573011]" />
           <span>Curate By Aesthetics & Style</span>
         </div>
 
@@ -55,8 +55,8 @@ export default function SmileGalleryPage() {
                 onClick={() => setSelectedStyle(style)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   selectedStyle === style
-                    ? 'bg-[#075638] text-white shadow-subtle'
-                    : 'bg-[#F8F8F5] text-[#343A36] border border-[#E5EAE5] hover:bg-[#E7F0E9]'
+                    ? 'bg-[#573011] text-white shadow-subtle'
+                    : 'bg-[#F8F8F5] text-[#343A36] border border-[#EAE2DB] hover:bg-[#F5EDE6]'
                 }`}
               >
                 {style}
@@ -65,7 +65,7 @@ export default function SmileGalleryPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E5EAE5]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#EAE2DB]">
           <div>
             <span className="text-xs text-[#747B76] block mb-1">Clinical Treatment:</span>
             <div className="flex flex-wrap gap-2">
@@ -76,8 +76,8 @@ export default function SmileGalleryPage() {
                   onClick={() => setSelectedTreatment(tr)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     selectedTreatment === tr
-                      ? 'bg-[#267653] text-white'
-                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#E5EAE5]'
+                      ? 'bg-[#7A4820] text-white'
+                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#EAE2DB]'
                   }`}
                 >
                   {tr}
@@ -96,8 +96,8 @@ export default function SmileGalleryPage() {
                   onClick={() => setSelectedPopularity(pop)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     selectedPopularity === pop
-                      ? 'bg-[#267653] text-white'
-                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#E5EAE5]'
+                      ? 'bg-[#7A4820] text-white'
+                      : 'bg-[#F8F8F5] text-[#343A36] border border-[#EAE2DB]'
                   }`}
                 >
                   {pop}
@@ -111,8 +111,8 @@ export default function SmileGalleryPage() {
       {/* Trending Smile Designs Section */}
       <div className="space-y-6">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[#075638]" />
-          <h3 className="font-heading text-xl font-bold text-[#06452F]">
+          <Sparkles className="w-5 h-5 text-[#573011]" />
+          <h3 className="font-heading text-xl font-bold text-[#573011]">
             Trending Smile Designs
           </h3>
         </div>
@@ -121,38 +121,38 @@ export default function SmileGalleryPage() {
           {trendingDesigns.slice(0, 3).map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card hover:border-[#075638] transition-all group"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card hover:border-[#573011] transition-all group"
             >
               <div>
-                <div className="aspect-[4/3] overflow-hidden bg-[#E7F0E9] relative">
+                <div className="aspect-[4/3] overflow-hidden bg-[#F5EDE6] relative">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#06452F]/90 backdrop-blur-sm text-white text-[11px] font-bold">
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#573011]/90 backdrop-blur-sm text-white text-[11px] font-bold">
                     {item.style}
                   </div>
                 </div>
 
                 <div className="p-6 space-y-3">
-                  <span className="text-[11px] font-semibold text-[#075638] uppercase tracking-wider block">
+                  <span className="text-[11px] font-semibold text-[#573011] uppercase tracking-wider block">
                     {item.treatment}
                   </span>
-                  <h4 className="font-heading text-base font-bold text-[#06452F]">
+                  <h4 className="font-heading text-base font-bold text-[#573011]">
                     {item.title}
                   </h4>
                   <p className="text-xs text-[#747B76] leading-relaxed line-clamp-2">
                     {item.description}
                   </p>
-                  <div className="p-3 rounded-xl bg-[#F8F8F5] border border-[#E5EAE5] text-xs space-y-1">
+                  <div className="p-3 rounded-xl bg-[#F8F8F5] border border-[#EAE2DB] text-xs space-y-1">
                     <div className="flex justify-between">
                       <span className="text-[#747B76]">Ceramic Shade:</span>
-                      <span className="font-bold text-[#06452F]">{item.shade}</span>
+                      <span className="font-bold text-[#573011]">{item.shade}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#747B76]">Ceramist / Specialist:</span>
-                      <span className="font-medium text-[#075638]">{item.specialist}</span>
+                      <span className="font-medium text-[#573011]">{item.specialist}</span>
                     </div>
                   </div>
                 </div>
@@ -162,7 +162,7 @@ export default function SmileGalleryPage() {
                 <button
                   type="button"
                   onClick={() => openBooking(item.specialist, 'Smile Design Consultation')}
-                  className="w-full py-2.5 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>Consult This Design Style</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -174,8 +174,8 @@ export default function SmileGalleryPage() {
       </div>
 
       {/* All Smile Design Grid */}
-      <div className="space-y-6 pt-6 border-t border-[#E5EAE5]">
-        <h3 className="font-heading text-xl font-bold text-[#06452F]">
+      <div className="space-y-6 pt-6 border-t border-[#EAE2DB]">
+        <h3 className="font-heading text-xl font-bold text-[#573011]">
           Curated Smile Gallery Grid ({filteredDesigns.length} Styles)
         </h3>
 
@@ -183,25 +183,25 @@ export default function SmileGalleryPage() {
           {filteredDesigns.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card transition-shadow group"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card transition-shadow group"
             >
               <div>
-                <div className="aspect-[4/3] overflow-hidden bg-[#E7F0E9] relative">
+                <div className="aspect-[4/3] overflow-hidden bg-[#F5EDE6] relative">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#06452F]/80 backdrop-blur-sm text-white text-[10px] font-semibold">
+                  <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#573011]/80 backdrop-blur-sm text-white text-[10px] font-semibold">
                     {item.style}
                   </div>
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#075638]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#573011]">
                     {item.treatment}
                   </span>
-                  <h4 className="font-heading text-sm font-bold text-[#06452F] line-clamp-1">
+                  <h4 className="font-heading text-sm font-bold text-[#573011] line-clamp-1">
                     {item.title}
                   </h4>
                   <p className="text-xs text-[#747B76] line-clamp-2">
@@ -214,7 +214,7 @@ export default function SmileGalleryPage() {
                 <button
                   type="button"
                   onClick={() => openBooking(item.specialist, item.title)}
-                  className="w-full py-2 rounded-full border border-[#075638] text-[#075638] hover:bg-[#E7F0E9] text-xs font-semibold transition-colors"
+                  className="w-full py-2 rounded-full border border-[#573011] text-[#573011] hover:bg-[#F5EDE6] text-xs font-semibold transition-colors"
                 >
                   Explore In-Mouth Mockup
                 </button>
@@ -225,18 +225,18 @@ export default function SmileGalleryPage() {
       </div>
 
       {/* Want a Custom Smile Design? Reassurance Banner */}
-      <div className="rounded-3xl bg-[#06452F] text-white p-8 sm:p-12 text-center space-y-4">
+      <div className="rounded-3xl bg-[#573011] text-white p-8 sm:p-12 text-center space-y-4">
         <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
           Want a Custom Smile Design?
         </h3>
-        <p className="text-xs sm:text-sm text-[#E7F0E9]/80 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F5EDE6]/80 max-w-xl mx-auto leading-relaxed">
           Through Digital Smile Design (DSD), we design your teeth based on facial measurements and let you "test drive" an aesthetic mock-up in your mouth before any preparation.
         </p>
         <div className="pt-2">
           <button
             type="button"
             onClick={() => openBooking(undefined, 'Digital Smile Design Consultation')}
-            className="px-8 py-3.5 rounded-full bg-white text-[#06452F] hover:bg-[#E7F0E9] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
+            className="px-8 py-3.5 rounded-full bg-white text-[#573011] hover:bg-[#F5EDE6] font-bold text-xs sm:text-sm shadow-elevated transition-transform hover:scale-105"
           >
             Book a Smile Design Consultation
           </button>

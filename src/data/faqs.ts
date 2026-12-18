@@ -80,7 +80,7 @@ export const faqsData: FAQItem[] = [
   {
     id: 'faq-9',
     question: 'What areas and communities does the clinic serve?',
-    answer: 'Located in our modern clinical facility in Bangalore, we serve patients from Koramangala, Indiranagar, HSR Layout, Whitefield, Jayanagar, and the wider metropolitan area. We also provide tele-dentistry pre-consultations and expedited care protocols for domestic and international dental travellers.',
+    answer: 'Located at Saas Plaza near Rammus Supermarket in Pullanivila, Karyavattom, Thiruvananthapuram, we serve patients from Kazhakootam, Technopark, Sreekaryam, Ulloor, Pattom, and across Kerala. We also provide tele-dentistry pre-consultations and expedited care protocols for domestic and international dental travellers.',
     category: 'General & Experience',
     featuredOnHome: false
   },

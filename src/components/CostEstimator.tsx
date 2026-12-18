@@ -1,14 +1,27 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calculator, Check, CheckCircle2, ShieldCheck, Mail, Phone, User, AlertCircle, ArrowRight } from 'lucide-react';
-import { priceList, PriceItem } from '@/data/pricing';
+import {
+  Calculator,
+  Check,
+  CheckCircle2,
+  ShieldCheck,
+  AlertCircle,
+  ArrowRight,
+  X,
+  User,
+  Phone,
+  Mail,
+  Send,
+} from 'lucide-react';
+import { priceList } from '@/data/pricing';
 
 export default function CostEstimator() {
   const [selectedTreatments, setSelectedTreatments] = useState<string[]>([
     'Specialist Consultation',
     'Swiss EMS Guided Biofilm Therapy (GBT)',
   ]);
+  const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactPhone, setContactPhone] = useState('');
@@ -17,184 +30,311 @@ export default function CostEstimator() {
 
   const toggleTreatment = (treatmentName: string) => {
     if (selectedTreatments.includes(treatmentName)) {
-      if (selectedTreatments.length === 1) return; // Keep at least one
+      if (selectedTreatments.length === 1) return;
       setSelectedTreatments(selectedTreatments.filter((t) => t !== treatmentName));
     } else {
       setSelectedTreatments([...selectedTreatments, treatmentName]);
     }
   };
 
-  // Calculate total starting cost
   const selectedItems = priceList.filter((item) => selectedTreatments.includes(item.treatment));
   const totalMin = selectedItems.reduce((acc, curr) => acc + curr.priceValue, 0);
-  const totalMax = Math.round(totalMin * 1.25); // upper estimate range
-  const emiEstimate = Math.round(totalMin / 6); // 6-month 0% EMI
+  const totalMax = Math.round(totalMin * 1.25);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.trim() || !contactPhone.trim()) {
-      setErrorMessage('Please fill in your name, email, and phone number to receive your itemized estimate.');
+      setErrorMessage('Please fill in your name, phone number, and email address.');
       return;
     }
     setErrorMessage('');
     setIsReportSent(true);
   };
 
+  const openLeadModal = () => {
+    setIsReportSent(false);
+    setErrorMessage('');
+    setIsLeadModalOpen(true);
+  };
+
   return (
-    <div className="bg-white rounded-3xl border border-[#E5EAE5] shadow-card p-6 sm:p-10 max-w-4xl mx-auto">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 rounded-2xl bg-[#E7F0E9] text-[#075638] flex items-center justify-center">
-          <Calculator className="w-6 h-6" />
+    <>
+      <div className="bg-white rounded-3xl border border-[#EAE2DB] shadow-card p-6 sm:p-10 w-full">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#EAE2DB]">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#F5EDE6] text-[#573011] flex items-center justify-center shrink-0">
+              <Calculator className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#573011]">
+                Instant Treatment Cost Estimator
+              </h3>
+              <p className="text-xs sm:text-sm text-[#747B76] mt-0.5">
+                Select procedures below to calculate an approximate investment range.
+              </p>
+            </div>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-4 bg-[#F5EDE6] px-5 py-3 rounded-2xl border border-[#EAE2DB]">
+            <div>
+              <span className="text-[11px] font-semibold text-[#747B76] block">
+                Estimated Range ({selectedTreatments.length} selected)
+              </span>
+              <span className="font-heading text-lg font-extrabold text-[#573011]">
+                Rs. {totalMin.toLocaleString()} – Rs. {totalMax.toLocaleString()}*
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={openLeadModal}
+              className="px-4 py-2.5 rounded-full bg-[#573011] hover:opacity-90 text-white text-xs font-semibold flex items-center gap-1.5 shadow-subtle transition-all whitespace-nowrap"
+            >
+              <span>Send Estimate</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#075638]">
-            Interactive Financial Planning Tool
-          </span>
-          <h3 className="font-heading text-2xl font-bold text-[#06452F]">
-            Instant Treatment Cost Estimator
-          </h3>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left: Full-width Procedure Selection Grid */}
+          <div className="lg:col-span-8 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#747B76] block mb-2">
+              Tap to add or remove procedures ({selectedTreatments.length} selected):
+            </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[500px] overflow-y-auto pr-1">
+              {priceList.slice(0, 16).map((item) => {
+                const isSelected = selectedTreatments.includes(item.treatment);
+                return (
+                  <div
+                    key={item.treatment}
+                    onClick={() => toggleTreatment(item.treatment)}
+                    className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
+                      isSelected
+                        ? 'border-[#573011] bg-[#F5EDE6] shadow-subtle'
+                        : 'border-[#EAE2DB] bg-[#F8F8F5] hover:bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`w-5 h-5 rounded-md flex items-center justify-center border shrink-0 transition-colors ${
+                          isSelected
+                            ? 'bg-[#573011] border-[#573011] text-white'
+                            : 'border-[#747B76]/40 bg-white'
+                        }`}
+                      >
+                        {isSelected && <Check className="w-3.5 h-3.5" />}
+                      </div>
+                      <div className="min-w-0">
+                        <h5 className="text-xs sm:text-sm font-semibold text-[#573011] truncate">
+                          {item.treatment}
+                        </h5>
+                        <p className="text-[11px] text-[#747B76] line-clamp-1">{item.notes}</p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-[#573011] shrink-0">
+                      {item.startingPrice}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Summary & Modal Trigger */}
+          <div className="lg:col-span-4 bg-[#FAF5F0] rounded-2xl border border-[#EAE2DB] p-6 flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#747B76] block">
+                Estimated Total Investment
+              </span>
+
+              <div className="p-4 rounded-xl bg-white border border-[#EAE2DB]">
+                <span className="text-xs text-[#747B76] block">Approximate Range:</span>
+                <div className="text-2xl font-extrabold text-[#573011] mt-1">
+                  Rs. {totalMin.toLocaleString()} – Rs. {totalMax.toLocaleString()}*
+                </div>
+              </div>
+
+              {/* Selected Items Breakdown */}
+              <div className="space-y-2">
+                <span className="text-xs font-semibold text-[#573011] block">
+                  Selected Procedures ({selectedItems.length}):
+                </span>
+                <ul className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                  {selectedItems.map((item) => (
+                    <li
+                      key={item.treatment}
+                      className="flex items-center justify-between text-xs text-[#343A36] bg-white px-3 py-2 rounded-xl border border-[#EAE2DB]/70"
+                    >
+                      <span className="truncate pr-2">{item.treatment}</span>
+                      <span className="font-bold text-[#573011] shrink-0">{item.startingPrice}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="text-[11px] text-[#747B76] leading-relaxed">
+                *All fees are indicative starting points. Final written quotation is confirmed after specialist clinical evaluation.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={openLeadModal}
+                className="w-full py-3.5 rounded-full bg-[#573011] hover:opacity-90 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-subtle transition-all"
+              >
+                <Send className="w-4 h-4" />
+                <span>Send Estimate & Enquire</span>
+              </button>
+
+              <div className="flex items-center gap-2 text-[11px] text-[#747B76]">
+                <ShieldCheck className="w-4 h-4 text-[#573011] shrink-0" />
+                <span>Transparent written treatment quotes with zero hidden fees.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <p className="text-sm text-[#747B76] mb-8 leading-relaxed">
-        Select one or more procedures to calculate an approximate investment range. All clinical quotes are confirmed in person after full clinical assessment and digital imaging.
-      </p>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        {/* Left: Procedure Selection */}
-        <div className="lg:col-span-7 space-y-3 max-h-[460px] overflow-y-auto pr-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#747B76] block mb-1">
-            Tap to add or remove procedures ({selectedTreatments.length} selected):
-          </span>
-          {priceList.slice(0, 14).map((item) => {
-            const isSelected = selectedTreatments.includes(item.treatment);
-            return (
-              <div
-                key={item.treatment}
-                onClick={() => toggleTreatment(item.treatment)}
-                className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
-                  isSelected
-                    ? 'border-[#075638] bg-[#E7F0E9] shadow-subtle'
-                    : 'border-[#E5EAE5] bg-[#F8F8F5] hover:bg-white'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-5 h-5 rounded-md flex items-center justify-center border transition-colors ${
-                      isSelected
-                        ? 'bg-[#075638] border-[#075638] text-white'
-                        : 'border-[#747B76]/40 bg-white'
-                    }`}
-                  >
-                    {isSelected && <Check className="w-3.5 h-3.5" />}
-                  </div>
-                  <div>
-                    <h5 className="text-sm font-semibold text-[#06452F]">{item.treatment}</h5>
-                    <p className="text-xs text-[#747B76]">{item.notes}</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-[#075638] shrink-0">
-                  {item.startingPrice}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Right: Summary & Lead Capture */}
-        <div className="lg:col-span-5 bg-[#F8F8F5] rounded-2xl border border-[#E5EAE5] p-6 flex flex-col justify-between">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#747B76] block mb-2">
-              Estimated Total Investment
+      {/* Mobile Floating Estimate Bar */}
+      <div className="fixed bottom-[64px] left-3 right-3 z-30 lg:hidden">
+        <div className="bg-[#573011] text-white rounded-2xl shadow-elevated px-4 py-3 flex items-center justify-between gap-3 border border-white/15">
+          <div className="min-w-0">
+            <span className="text-[10px] uppercase tracking-wider text-amber-200 font-semibold block">
+              Est. Total ({selectedTreatments.length} selected)
             </span>
+            <span className="font-heading text-sm font-extrabold text-white truncate block">
+              Rs. {totalMin.toLocaleString()} – Rs. {totalMax.toLocaleString()}*
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={openLeadModal}
+            className="shrink-0 px-4 py-2 rounded-full bg-white text-[#573011] text-xs font-bold flex items-center gap-1.5 shadow-sm"
+          >
+            <span>Enquire</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
 
-            <div className="p-4 rounded-xl bg-white border border-[#E5EAE5] mb-4">
-              <span className="text-xs text-[#747B76] block">Approximate Range:</span>
-              <div className="text-2xl font-extrabold text-[#06452F] mt-1">
-                Rs. {totalMin.toLocaleString()} – Rs. {totalMax.toLocaleString()}*
-              </div>
-              <div className="mt-2 pt-2 border-t border-[#E5EAE5] flex items-center justify-between text-xs">
-                <span className="text-[#747B76]">0% EMI starting at:</span>
-                <span className="font-bold text-[#075638]">
-                  ~ Rs. {emiEstimate.toLocaleString()} / mo (6 mo)
-                </span>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-[#747B76] mb-5">
-              *All prices are indicative starting points. Final quotation is provided in writing following specialist consultation.
-            </p>
+      {/* Lead Capture Modal for Estimate Enquiry */}
+      {isLeadModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-md bg-white rounded-3xl border border-[#EAE2DB] shadow-elevated p-6 sm:p-8 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200">
+            <button
+              type="button"
+              onClick={() => setIsLeadModalOpen(false)}
+              className="absolute top-5 right-5 p-2 rounded-full text-[#747B76] hover:bg-[#F8F8F5] transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
 
             {!isReportSent ? (
-              <form onSubmit={handleSubmit} className="space-y-3">
-                <span className="text-xs font-semibold text-[#06452F] block">
-                  Email Me This Detailed Cost Breakdown:
-                </span>
+              <div className="space-y-4">
                 <div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your Full Name"
-                    value={contactName}
-                    onChange={(e) => setContactName(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#E5EAE5] text-xs bg-white focus:outline-none focus:border-[#075638]"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Email Address"
-                    value={contactEmail}
-                    onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#E5EAE5] text-xs bg-white focus:outline-none focus:border-[#075638]"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="Phone / WhatsApp Number"
-                    value={contactPhone}
-                    onChange={(e) => setContactPhone(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#E5EAE5] text-xs bg-white focus:outline-none focus:border-[#075638]"
-                  />
-                </div>
-
-                {errorMessage && (
-                  <p className="text-xs text-rose-600 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    {errorMessage}
+                  <h3 className="font-heading text-xl font-bold text-[#573011]">
+                    Send Estimate & Enquire
+                  </h3>
+                  <p className="text-xs text-[#747B76] mt-1">
+                    Estimated Range:{' '}
+                    <strong className="text-[#573011]">
+                      Rs. {totalMin.toLocaleString()} – Rs. {totalMax.toLocaleString()}*
+                    </strong>{' '}
+                    ({selectedItems.length} procedures)
                   </p>
-                )}
+                </div>
 
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-subtle transition-all"
-                >
-                  <span>Send Estimate & Inclusions</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </form>
+                <form onSubmit={handleSubmit} className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#573011] mb-1">
+                      Full Name *
+                    </label>
+                    <div className="relative">
+                      <User className="w-4 h-4 text-[#747B76] absolute left-3.5 top-3" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your Full Name"
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE2DB] text-sm focus:outline-none focus:border-[#573011]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#573011] mb-1">
+                      Phone / WhatsApp *
+                    </label>
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-[#747B76] absolute left-3.5 top-3" />
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={contactPhone}
+                        onChange={(e) => setContactPhone(e.target.value)}
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE2DB] text-sm focus:outline-none focus:border-[#573011]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#573011] mb-1">
+                      Email Address *
+                    </label>
+                    <div className="relative">
+                      <Mail className="w-4 h-4 text-[#747B76] absolute left-3.5 top-3" />
+                      <input
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        value={contactEmail}
+                        onChange={(e) => setContactEmail(e.target.value)}
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE2DB] text-sm focus:outline-none focus:border-[#573011]"
+                      />
+                    </div>
+                  </div>
+
+                  {errorMessage && (
+                    <p className="text-xs text-rose-600 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {errorMessage}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-full bg-[#573011] hover:opacity-90 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-subtle transition-all"
+                  >
+                    <span>Send Detailed Estimate</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </form>
+              </div>
             ) : (
-              <div className="p-4 rounded-xl bg-[#E7F0E9] border border-[#267653]/30 text-center space-y-2 animate-in zoom-in-95">
-                <CheckCircle2 className="w-8 h-8 text-[#075638] mx-auto" />
-                <h6 className="font-bold text-sm text-[#06452F]">Estimate Sent!</h6>
-                <p className="text-xs text-[#343A36]">
-                  Your customized cost report has been sent to <strong>{contactEmail}</strong>. Our clinical team will reach out to help schedule your consultation.
+              <div className="text-center py-6 space-y-3">
+                <CheckCircle2 className="w-12 h-12 text-[#573011] mx-auto" />
+                <h4 className="font-heading text-xl font-bold text-[#573011]">
+                  Estimate Request Sent!
+                </h4>
+                <p className="text-xs sm:text-sm text-[#343A36]">
+                  Thank you, <strong>{contactName}</strong>. Your customized estimate has been sent to <strong>{contactEmail}</strong>, and our team will reach out on <strong>{contactPhone}</strong>.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setIsLeadModalOpen(false)}
+                  className="mt-2 px-6 py-2.5 rounded-full bg-[#573011] text-white text-xs font-semibold"
+                >
+                  Done
+                </button>
               </div>
             )}
           </div>
-
-          <div className="pt-4 border-t border-[#E5EAE5] mt-4 flex items-center gap-2 text-[11px] text-[#747B76]">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>0% Interest EMI options available on all major credit cards.</span>
-          </div>
         </div>
-
-      </div>
-    </div>
+      )}
+    </>
   );
 }

@@ -45,8 +45,8 @@ export default function BlogIndexPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-[#075638] text-white shadow-subtle'
-                  : 'bg-white text-[#343A36] border border-[#E5EAE5] hover:bg-[#E7F0E9]'
+                  ? 'bg-[#573011] text-white shadow-subtle'
+                  : 'bg-white text-[#343A36] border border-[#EAE2DB] hover:bg-[#F5EDE6]'
               }`}
             >
               {cat}
@@ -56,10 +56,10 @@ export default function BlogIndexPage() {
       </div>
 
       {/* Featured Article Card */}
-      <div className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card overflow-hidden">
+      <div className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          <div className="lg:col-span-6 aspect-[16/10] bg-[#E7F0E9] overflow-hidden">
+          <div className="lg:col-span-6 aspect-[16/10] bg-[#F5EDE6] overflow-hidden">
             <img
               src={featuredPost.featuredImage}
               alt={featuredPost.title}
@@ -69,7 +69,7 @@ export default function BlogIndexPage() {
 
           <div className="lg:col-span-6 p-6 sm:p-10 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] bg-[#E7F0E9] px-3 py-1 rounded-full">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] bg-[#F5EDE6] px-3 py-1 rounded-full">
                 Featured Editorial
               </span>
               <span className="text-xs text-[#747B76] flex items-center gap-1">
@@ -77,7 +77,7 @@ export default function BlogIndexPage() {
               </span>
             </div>
 
-            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#06452F] leading-snug">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#573011] leading-snug">
               {featuredPost.title}
             </h3>
 
@@ -89,10 +89,10 @@ export default function BlogIndexPage() {
               <img
                 src={featuredPost.authorImage}
                 alt={featuredPost.authorName}
-                className="w-10 h-10 rounded-full object-cover object-top border border-[#075638]/20"
+                className="w-10 h-10 rounded-full object-cover object-top border border-[#573011]/20"
               />
               <div className="text-xs">
-                <span className="font-bold text-[#06452F] block">{featuredPost.authorName}</span>
+                <span className="font-bold text-[#573011] block">{featuredPost.authorName}</span>
                 <span className="text-[#747B76]">{featuredPost.authorRole}</span>
               </div>
             </div>
@@ -100,7 +100,7 @@ export default function BlogIndexPage() {
             <div className="pt-3">
               <a
                 href={`/blog/${featuredPost.slug}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs sm:text-sm font-semibold transition-all shadow-subtle"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs sm:text-sm font-semibold transition-all shadow-subtle"
               >
                 <span>Read Full Clinical Article</span>
                 <ArrowRight className="w-4 h-4" />
@@ -113,7 +113,7 @@ export default function BlogIndexPage() {
 
       {/* Article Grid */}
       <div className="space-y-6">
-        <h3 className="font-heading text-xl font-bold text-[#06452F]">
+        <h3 className="font-heading text-xl font-bold text-[#573011]">
           Recent Specialist Articles ({filteredPosts.length})
         </h3>
 
@@ -121,10 +121,10 @@ export default function BlogIndexPage() {
           {filteredPosts.map((post) => (
             <div
               key={post.slug}
-              className="rounded-3xl bg-white border border-[#E5EAE5] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card hover:border-[#075638] transition-all group"
+              className="rounded-3xl bg-white border border-[#EAE2DB] shadow-subtle overflow-hidden flex flex-col justify-between hover:shadow-card hover:border-[#573011] transition-all group"
             >
               <div>
-                <div className="aspect-[16/10] overflow-hidden bg-[#E7F0E9]">
+                <div className="aspect-[16/10] overflow-hidden bg-[#F5EDE6]">
                   <img
                     src={post.featuredImage}
                     alt={post.title}
@@ -134,13 +134,13 @@ export default function BlogIndexPage() {
 
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between text-xs text-[#747B76]">
-                    <span className="font-bold text-[#075638] bg-[#E7F0E9] px-2.5 py-0.5 rounded-full">
+                    <span className="font-bold text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full">
                       {post.category}
                     </span>
                     <span>{post.readTime}</span>
                   </div>
 
-                  <h4 className="font-heading text-base font-bold text-[#06452F] group-hover:text-[#075638] transition-colors leading-snug line-clamp-2">
+                  <h4 className="font-heading text-base font-bold text-[#573011] group-hover:text-[#573011] transition-colors leading-snug line-clamp-2">
                     {post.title}
                   </h4>
 
@@ -150,11 +150,11 @@ export default function BlogIndexPage() {
                 </div>
               </div>
 
-              <div className="p-6 pt-0 border-t border-[#E5EAE5] mt-2 flex items-center justify-between text-xs">
+              <div className="p-6 pt-0 border-t border-[#EAE2DB] mt-2 flex items-center justify-between text-xs">
                 <span className="text-[#343A36] font-medium">{post.authorName.split(',')[0]}</span>
                 <a
                   href={`/blog/${post.slug}`}
-                  className="font-bold text-[#075638] hover:underline flex items-center gap-1"
+                  className="font-bold text-[#573011] hover:underline flex items-center gap-1"
                 >
                   Read More <ArrowRight className="w-3.5 h-3.5" />
                 </a>
@@ -165,12 +165,12 @@ export default function BlogIndexPage() {
       </div>
 
       {/* Newsletter Subscription Lead Magnet */}
-      <div className="rounded-3xl bg-[#06452F] text-white p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-4">
-        <Mail className="w-10 h-10 text-emerald-400 mx-auto" />
+      <div className="rounded-3xl bg-[#573011] text-white p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-4">
+        <Mail className="w-10 h-10 text-amber-300 mx-auto" />
         <h3 className="font-heading text-2xl font-bold text-white">
           Subscribe to the Glory Journal
         </h3>
-        <p className="text-xs sm:text-sm text-[#E7F0E9]/80 max-w-lg mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F5EDE6]/80 max-w-lg mx-auto leading-relaxed">
           Receive monthly evidence-based oral wellness tips, pediatric habit advice, and clinic news directly in your inbox.
         </p>
 
@@ -186,13 +186,13 @@ export default function BlogIndexPage() {
             />
             <button
               type="submit"
-              className="px-6 py-3 rounded-full bg-white text-[#06452F] hover:bg-[#E7F0E9] text-xs sm:text-sm font-bold shadow-subtle transition-all"
+              className="px-6 py-3 rounded-full bg-white text-[#573011] hover:bg-[#F5EDE6] text-xs sm:text-sm font-bold shadow-subtle transition-all"
             >
               Subscribe
             </button>
           </form>
         ) : (
-          <div className="p-3 bg-white/10 rounded-2xl text-xs text-emerald-300 font-semibold flex items-center justify-center gap-2">
+          <div className="p-3 bg-white/10 rounded-2xl text-xs text-amber-200 font-semibold flex items-center justify-center gap-2">
             <CheckCircle2 className="w-4 h-4" />
             Thank you! You are now subscribed to the Glory Dental Health Journal.
           </div>

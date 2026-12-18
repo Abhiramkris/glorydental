@@ -23,8 +23,8 @@ export default function SpecialistsPage() {
       </div>
 
       {/* Team Introduction Paragraph */}
-      <div className="bg-white rounded-3xl border border-[#E5EAE5] shadow-subtle p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-4">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#075638]">
+      <div className="bg-white rounded-3xl border border-[#EAE2DB] shadow-subtle p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-4">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#573011]">
           Collective Multidisciplinary Philosophy
         </span>
         <p className="text-sm sm:text-base text-[#343A36] leading-relaxed">
@@ -37,12 +37,12 @@ export default function SpecialistsPage() {
         {doctorsData.map((doc) => (
           <div
             key={doc.slug}
-            className="rounded-3xl bg-white border border-[#E5EAE5] shadow-card overflow-hidden flex flex-col justify-between hover:border-[#075638] transition-all"
+            className="rounded-3xl bg-white border border-[#EAE2DB] shadow-card overflow-hidden flex flex-col justify-between hover:border-[#573011] transition-all"
           >
             <div className="p-6 sm:p-8 space-y-6">
               
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-[#E7F0E9] shrink-0 border border-[#075638]/20 shadow-subtle">
+                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-[#F5EDE6] shrink-0 border border-[#573011]/20 shadow-subtle">
                   <img
                     src={doc.image}
                     alt={doc.name}
@@ -51,19 +51,19 @@ export default function SpecialistsPage() {
                 </div>
 
                 <div className="space-y-1.5 text-center sm:text-left">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#075638] bg-[#E7F0E9] px-2.5 py-0.5 rounded-full inline-block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#573011] bg-[#F5EDE6] px-2.5 py-0.5 rounded-full inline-block">
                     {doc.experienceYears} Clinical Experience
                   </span>
-                  <h3 className="font-heading text-xl font-bold text-[#06452F]">
+                  <h3 className="font-heading text-xl font-bold text-[#573011]">
                     {doc.name}
                   </h3>
-                  <p className="text-xs font-semibold text-[#267653]">
+                  <p className="text-xs font-semibold text-[#7A4820]">
                     {doc.designation}
                   </p>
                   <p className="text-[11px] text-[#747B76]">
                     {doc.qualifications}
                   </p>
-                  <p className="text-[11px] font-medium text-[#075638] pt-1">
+                  <p className="text-[11px] font-medium text-[#573011] pt-1">
                     Over {doc.treatedCasesCount} documented cases treated
                   </p>
                 </div>
@@ -73,13 +73,13 @@ export default function SpecialistsPage() {
                 <p className="text-xs sm:text-sm text-[#343A36] leading-relaxed line-clamp-3">
                   {doc.bio[0]}
                 </p>
-                <p className="text-xs italic text-[#075638] bg-[#F8F8F5] p-3 rounded-xl border border-[#E5EAE5]">
+                <p className="text-xs italic text-[#573011] bg-[#F8F8F5] p-3 rounded-xl border border-[#EAE2DB]">
                   "{doc.quote}"
                 </p>
               </div>
 
               {/* Areas of Expertise Tags */}
-              <div className="space-y-2 pt-2 border-t border-[#E5EAE5]">
+              <div className="space-y-2 pt-2 border-t border-[#EAE2DB]">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#747B76] block">
                   Core Clinical Specialities:
                 </span>
@@ -87,7 +87,7 @@ export default function SpecialistsPage() {
                   {doc.areasOfExpertise.slice(0, 3).map((exp, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 rounded-lg bg-[#E7F0E9] text-[11px] font-medium text-[#06452F]"
+                      className="px-2.5 py-1 rounded-lg bg-[#F5EDE6] text-[11px] font-medium text-[#573011]"
                     >
                       {exp}
                     </span>
@@ -100,7 +100,7 @@ export default function SpecialistsPage() {
             <div className="p-6 sm:p-8 pt-0 flex gap-3">
               <a
                 href={`/specialists/${doc.slug}`}
-                className="flex-1 py-3 rounded-full bg-[#E7F0E9] hover:bg-[#075638] text-[#075638] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 py-3 rounded-full bg-[#F5EDE6] hover:bg-[#573011] text-[#573011] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>Full Clinical Profile</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -108,7 +108,7 @@ export default function SpecialistsPage() {
               <button
                 type="button"
                 onClick={() => openBooking(doc.name)}
-                className="px-5 py-3 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs font-semibold transition-colors"
+                className="px-5 py-3 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs font-semibold transition-colors"
               >
                 Book
               </button>
@@ -118,9 +118,9 @@ export default function SpecialistsPage() {
       </div>
 
       {/* Our Commitment Section */}
-      <div className="rounded-3xl bg-[#E7F0E9] border border-[#267653]/20 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-4">
-        <HeartHandshake className="w-10 h-10 text-[#075638] mx-auto" />
-        <h3 className="font-heading text-2xl font-bold text-[#06452F]">
+      <div className="rounded-3xl bg-[#F5EDE6] border border-[#7A4820]/20 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-4">
+        <HeartHandshake className="w-10 h-10 text-[#573011] mx-auto" />
+        <h3 className="font-heading text-2xl font-bold text-[#573011]">
           Our Clinical Ethics Commitment
         </h3>
         <p className="text-xs sm:text-sm text-[#343A36] leading-relaxed">
@@ -130,7 +130,7 @@ export default function SpecialistsPage() {
           <button
             type="button"
             onClick={() => openBooking()}
-            className="px-8 py-3.5 rounded-full bg-[#075638] hover:bg-[#06452F] text-white text-xs sm:text-sm font-bold shadow-subtle transition-all"
+            className="px-8 py-3.5 rounded-full bg-[#573011] hover:bg-[#573011] text-white text-xs sm:text-sm font-bold shadow-subtle transition-all"
           >
             Book a Consultation with Our Team
           </button>
